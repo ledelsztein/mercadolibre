@@ -9925,27 +9925,27 @@
   },
   {
     "fecha": "2026-11-29",
-    "item_id": "MLA3677881124",
-    "sku": "50020",
-    "producto": "Treonato De Magnesio Provefarma Geonat Treonato 1000 En Comprimidos Sin Sabor De 60 Un",
-    "precio": 20500,
-    "comision": 5917.5,
-    "envio_absorbido": 0.0,
-    "recibis": 14582.5,
-    "stock": 2,
-    "recibis_total": 29165.0
-  },
-  {
-    "fecha": "2026-11-29",
-    "item_id": "MLA1977669677",
+    "item_id": "MLA1977669679",
     "sku": "50030",
-    "producto": "Creatina Monohidrato Star Nutrition Micronizada 300g Neutro Sin Sabor",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
     "precio": 32000,
     "comision": 8300,
     "envio_absorbido": 0.0,
     "recibis": 23700.0,
     "stock": 51,
     "recibis_total": 1208700.0
+  },
+  {
+    "fecha": "2026-11-29",
+    "item_id": "MLA4196491078",
+    "sku": "50039",
+    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
+    "precio": 94500,
+    "comision": 22680,
+    "envio_absorbido": 8790,
+    "recibis": 63030,
+    "stock": 13,
+    "recibis_total": 819390
   },
   {
     "fecha": "2026-11-29",
@@ -9958,18 +9958,6 @@
     "recibis": 63030,
     "stock": 4,
     "recibis_total": 252120
-  },
-  {
-    "fecha": "2026-11-29",
-    "item_id": "MLA4196491078",
-    "sku": "50039",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
-    "precio": 94500,
-    "comision": 22680,
-    "envio_absorbido": 8790,
-    "recibis": 63030,
-    "stock": 15,
-    "recibis_total": 945450
   },
   {
     "fecha": "2026-11-29",
