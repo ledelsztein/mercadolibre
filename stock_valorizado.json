@@ -12223,6 +12223,15 @@
   },
   {
     "fecha": "2026-11-30",
+    "item_id": "MLA1778680761",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg Sin Palo",
+    "stock": 514,
+    "precio": 12300,
+    "importe": 6322200
+  },
+  {
+    "fecha": "2026-11-30",
     "item_id": "MLA2090592695",
     "sku": "50038",
     "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
@@ -12232,27 +12241,18 @@
   },
   {
     "fecha": "2026-11-30",
-    "item_id": "MLA1977669677",
-    "sku": "50030",
-    "producto": "Creatina Monohidrato Star Nutrition Micronizada 300g Neutro Sin Sabor",
-    "stock": 51,
-    "precio": 32000,
-    "importe": 1632000
-  },
-  {
-    "fecha": "2026-11-30",
-    "item_id": "MLA2090594323",
+    "item_id": "MLA2090594293",
     "sku": "50039",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Suplementos Proteína 100% Sabor Vainilla Gourmet",
-    "stock": 12,
+    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
+    "stock": 11,
     "precio": 85035.0,
-    "importe": 1020420.0
+    "importe": 935385.0
   },
   {
     "fecha": "2026-11-30",
-    "item_id": "MLA2090594295",
+    "item_id": "MLA3949765754",
     "sku": "50040",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Gourmet Milk Chocolate",
+    "producto": "100% Whey Protein Proteína 2 Lb Gold Nutrition® Sabor Gourmet Milk Chocolate",
     "stock": 3,
     "precio": 85035.0,
     "importe": 255105.0
