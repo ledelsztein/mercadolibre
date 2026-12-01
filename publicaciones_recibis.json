@@ -10064,8 +10064,8 @@
     "comision": 1504.5,
     "envio_absorbido": 0.0,
     "recibis": 10795.5,
-    "stock": 502,
-    "recibis_total": 5419341.0
+    "stock": 398,
+    "recibis_total": 4296609.0
   },
   {
     "fecha": "2026-12-01",
@@ -10076,8 +10076,8 @@
     "comision": 6590.21,
     "envio_absorbido": 8790,
     "recibis": 69654.79,
-    "stock": 11,
-    "recibis_total": 766202.69
+    "stock": 8,
+    "recibis_total": 557238.32
   },
   {
     "fecha": "2026-12-01",
@@ -10088,14 +10088,14 @@
     "comision": 6590.21,
     "envio_absorbido": 8790,
     "recibis": 69654.79,
-    "stock": 3,
-    "recibis_total": 208964.37
+    "stock": 1,
+    "recibis_total": 69654.79
   },
   {
     "fecha": "2026-12-01",
-    "item_id": "MLA2090592695",
+    "item_id": "MLA2090592693",
     "sku": "50038",
-    "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
+    "producto": "Proteína Isolada Hidrolizada Gold Nutrition 908 G Gourmet Milk Chocolate",
     "precio": 107011.0,
     "comision": 8293.35,
     "envio_absorbido": 8790,
