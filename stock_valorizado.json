@@ -12271,9 +12271,9 @@
     "item_id": "MLA3283469316",
     "sku": "50006",
     "producto": "Yerba Mate Canarias Tradicional 1 Kg",
-    "stock": 502,
+    "stock": 398,
     "precio": 12300,
-    "importe": 6174600
+    "importe": 4895400
   },
   {
     "fecha": "2026-12-01",
@@ -12289,18 +12289,9 @@
     "item_id": "MLA2090594293",
     "sku": "50039",
     "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
-    "stock": 11,
+    "stock": 8,
     "precio": 85035.0,
-    "importe": 935385.0
-  },
-  {
-    "fecha": "2026-12-01",
-    "item_id": "MLA2090594295",
-    "sku": "50040",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Gourmet Milk Chocolate",
-    "stock": 3,
-    "precio": 85035.0,
-    "importe": 255105.0
+    "importe": 680280.0
   },
   {
     "fecha": "2026-12-01",
@@ -12310,5 +12301,14 @@
     "stock": 1,
     "precio": 99000,
     "importe": 99000
+  },
+  {
+    "fecha": "2026-12-01",
+    "item_id": "MLA3949765754",
+    "sku": "50040",
+    "producto": "100% Whey Protein Proteína 2 Lb Gold Nutrition® Sabor Gourmet Milk Chocolate",
+    "stock": 1,
+    "precio": 85035.0,
+    "importe": 85035.0
   }
 ]
