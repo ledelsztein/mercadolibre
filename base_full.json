@@ -1182,5 +1182,29 @@
     "deposito_full_c": 0.0,
     "almacenamiento_full_s": 85.29,
     "almacenamiento_full_c": 103.2
+  },
+  {
+    "fecha": "2026-11-28",
+    "factura": "pendiente fc",
+    "deposito_full_s": 0.0,
+    "deposito_full_c": 0.0,
+    "almacenamiento_full_s": 75.37,
+    "almacenamiento_full_c": 91.2
+  },
+  {
+    "fecha": "2026-11-29",
+    "factura": "pendiente fc",
+    "deposito_full_s": 0.0,
+    "deposito_full_c": 0.0,
+    "almacenamiento_full_s": 71.4,
+    "almacenamiento_full_c": 86.4
+  },
+  {
+    "fecha": "2026-11-30",
+    "factura": "pendiente fc",
+    "deposito_full_s": 0.0,
+    "deposito_full_c": 0.0,
+    "almacenamiento_full_s": 63.47,
+    "almacenamiento_full_c": 76.8
   }
 ]
