@@ -15,6 +15,8 @@ import json
 
 import openpyxl
 
+from items_fuera_de_tienda import es_fuera_de_tienda
+
 COSTS_FILE = 'data/Costos.xlsx'
 wb = openpyxl.load_workbook(COSTS_FILE, data_only=True)
 ws = wb.active
@@ -33,7 +35,7 @@ if not stock:
 fecha_mas_reciente = max(r['fecha'] for r in stock)
 activos = [r for r in stock if r['fecha'] == fecha_mas_reciente]
 
-faltantes = [r for r in activos if r['item_id'] not in item_ids_con_costo]
+faltantes = [r for r in activos if r['item_id'] not in item_ids_con_costo and not es_fuera_de_tienda(r['item_id'])]
 
 if not faltantes:
     print(f'{fecha_mas_reciente}: todas las {len(activos)} publicaciones activas tienen costo cargado.')
