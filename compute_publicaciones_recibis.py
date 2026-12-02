@@ -114,6 +114,22 @@ def get(url, params=None):
     raise RuntimeError(f'too many retries: {url}')
 
 
+def get_items_multi(ids):
+    """GET /items?ids=... con fallback a GET /items/{id} uno por uno.
+
+    Desde 2026-12 MercadoLibre devuelve de forma intermitente 403
+    'ResourceDeprecated' en el multiget de items; el endpoint individual
+    sigue funcionando. Devuelve la misma forma que el multiget
+    ([{'code': 200, 'body': {...}}, ...]). Solo lectura.
+    """
+    try:
+        return get('https://api.mercadolibre.com/items', params={'ids': ','.join(ids)})
+    except requests.exceptions.HTTPError as e:
+        if e.response is None or e.response.status_code != 403:
+            raise
+    return [{'code': 200, 'body': get(f'https://api.mercadolibre.com/items/{i}')} for i in ids]
+
+
 def numero(value_name):
     """'80 g' -> 80.0, '9.6 cm' -> 9.6. None si no hay valor."""
     if not value_name:
@@ -202,7 +218,7 @@ if __name__ == '__main__':
     items = []
     for i in range(0, len(item_ids), 20):
         chunk = item_ids[i:i + 20]
-        d = get('https://api.mercadolibre.com/items', params={'ids': ','.join(chunk)})
+        d = get_items_multi(chunk)
         for entry in d:
             it = entry.get('body', {})
             if entry.get('code') == 200:
