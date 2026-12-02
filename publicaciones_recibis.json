@@ -10114,5 +10114,53 @@
     "recibis": 91822.5,
     "stock": 1,
     "recibis_total": 91822.5
+  },
+  {
+    "fecha": "2026-12-02",
+    "item_id": "MLA3283469316",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "precio": 12300,
+    "comision": 1504.5,
+    "envio_absorbido": 0.0,
+    "recibis": 10795.5,
+    "stock": 378,
+    "recibis_total": 4080699.0
+  },
+  {
+    "fecha": "2026-12-02",
+    "item_id": "MLA2090594293",
+    "sku": "50039",
+    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
+    "precio": 85035.0,
+    "comision": 6590.21,
+    "envio_absorbido": 8790,
+    "recibis": 69654.79,
+    "stock": 8,
+    "recibis_total": 557238.32
+  },
+  {
+    "fecha": "2026-12-02",
+    "item_id": "MLA2090592695",
+    "sku": "50038",
+    "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
+    "precio": 107011.0,
+    "comision": 8293.35,
+    "envio_absorbido": 8790,
+    "recibis": 89927.65,
+    "stock": 17,
+    "recibis_total": 1528770.05
+  },
+  {
+    "fecha": "2026-12-02",
+    "item_id": "MLA2326055771",
+    "sku": "",
+    "producto": "Cafetera Nespresso Essenza Mini C30 Color Negro (como Nueva) Black",
+    "precio": 99000,
+    "comision": 7177.5,
+    "envio_absorbido": 0.0,
+    "recibis": 91822.5,
+    "stock": 1,
+    "recibis_total": 91822.5
   }
 ]
