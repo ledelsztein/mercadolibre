@@ -9949,27 +9949,39 @@
   },
   {
     "fecha": "2026-12-02",
-    "item_id": "MLA3283469316",
+    "item_id": "MLA1778680761",
     "sku": "50006",
-    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg Sin Palo",
     "precio": 12300,
     "comision": 1504.5,
     "envio_absorbido": 0.0,
     "recibis": 10795.5,
-    "stock": 378,
-    "recibis_total": 4080699.0
+    "stock": 275,
+    "recibis_total": 2968762.5
   },
   {
     "fecha": "2026-12-02",
-    "item_id": "MLA2090594293",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "precio": 32750,
+    "comision": 4208.12,
+    "envio_absorbido": 0.0,
+    "recibis": 28541.88,
+    "stock": 49,
+    "recibis_total": 1398552.12
+  },
+  {
+    "fecha": "2026-12-02",
+    "item_id": "MLA2090594323",
     "sku": "50039",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Proteína 100% Vainilla Gourmet",
+    "producto": "Whey Protein Gold Nutrition 2 Libras Suplementos Proteína 100% Sabor Vainilla Gourmet",
     "precio": 85035.0,
     "comision": 6590.21,
     "envio_absorbido": 8790,
     "recibis": 69654.79,
-    "stock": 8,
-    "recibis_total": 557238.32
+    "stock": 5,
+    "recibis_total": 348273.95
   },
   {
     "fecha": "2026-12-02",
