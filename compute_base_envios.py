@@ -30,6 +30,8 @@ from collections import defaultdict
 import requests
 from dotenv import load_dotenv
 
+from items_fuera_de_tienda import es_fuera_de_tienda
+
 load_dotenv()
 IVA = 1.21
 
@@ -93,6 +95,10 @@ def fetch_order_base(order_id):
     o = get(f'https://api.mercadolibre.com/orders/{order_id}')
     if o['status'] != 'paid':
         print(f'  orden {order_id}: status={o["status"]!r}, no es "paid" -- se excluye')
+        return None
+    item_ids = [oi['item']['id'] for oi in o.get('order_items', [])]
+    if any(es_fuera_de_tienda(i) for i in item_ids):
+        print(f'  orden {order_id}: item {item_ids} fuera de la tienda (items_fuera_de_tienda.py) -- se excluye')
         return None
 
     # sumar TODOS los payments aprobados, no solo payments[0] -- ver el mismo
@@ -187,7 +193,7 @@ if __name__ == '__main__':
     # no dejarla con los datos viejos de cuando todavia era paid.
     for oid in excluidas:
         if str(oid) in base:
-            print(f'  orden {oid} ya no es "paid" -- se elimina de base_envios.json (tenia datos guardados de cuando si lo era)')
+            print(f'  orden {oid} ya no es "paid" (o es de un item fuera de la tienda) -- se elimina de base_envios.json')
             del base[str(oid)]
 
     for oid, b in order_base.items():

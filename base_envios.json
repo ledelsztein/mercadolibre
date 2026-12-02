@@ -40182,19 +40182,6 @@
     "pasante_c": 0.0,
     "pasante_s": 0.0
   },
-  "2000019858998792": {
-    "order_id": 2000019858998792,
-    "pack_id": null,
-    "fecha": "2026-11-28",
-    "shipment_id": 48668268785,
-    "tipo_envio": "Colecta/Cross-docking",
-    "ingreso_c": 0.0,
-    "ingreso_s": 0.0,
-    "costo_c": 14580.0,
-    "costo_s": 12049.59,
-    "pasante_c": 0.0,
-    "pasante_s": 0.0
-  },
   "2000019859627950": {
     "order_id": 2000019859627950,
     "pack_id": 2000016332185341,

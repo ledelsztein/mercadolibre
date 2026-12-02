@@ -43,6 +43,8 @@ import openpyxl
 import requests
 from dotenv import load_dotenv
 
+from items_fuera_de_tienda import es_fuera_de_tienda
+
 load_dotenv()
 IVA = 1.21
 
@@ -144,6 +146,10 @@ def fetch_order_base(order_id):
     o = get(f'https://api.mercadolibre.com/orders/{order_id}')
     if o['status'] != 'paid':
         print(f'  orden {order_id}: status={o["status"]!r}, no es "paid" -- se excluye')
+        return None
+    item_ids = [oi['item']['id'] for oi in o.get('order_items', [])]
+    if any(es_fuera_de_tienda(i) for i in item_ids):
+        print(f'  orden {order_id}: item {item_ids} fuera de la tienda (items_fuera_de_tienda.py) -- se excluye')
         return None
     if len(o.get('order_items', [])) != 1:
         print(f'ADVERTENCIA: orden {order_id} tiene != 1 item distinto, revisar a mano.')
@@ -354,7 +360,7 @@ if __name__ == '__main__':
     # no dejarla con los datos viejos de cuando todavia era paid.
     for oid in excluidas:
         if str(oid) in base:
-            print(f'  orden {oid} ya no es "paid" -- se elimina de base_ventas.json (tenia datos guardados de cuando si lo era)')
+            print(f'  orden {oid} ya no es "paid" (o es de un item fuera de la tienda) -- se elimina de base_ventas.json')
             del base[str(oid)]
 
     for oid in order_base:

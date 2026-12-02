@@ -37,6 +37,8 @@ from datetime import date
 import requests
 from dotenv import load_dotenv
 
+from items_fuera_de_tienda import es_fuera_de_tienda
+
 load_dotenv()
 SELLER_ID = 42206571
 
@@ -139,6 +141,8 @@ if __name__ == '__main__':
                 excluir_item_ids.add(r['item_id'])
                 n_duplicados_excluidos += 1
     nuevos = [r for r in nuevos if r['item_id'] not in excluir_item_ids]
+    # publicaciones que no son de la tienda (ver items_fuera_de_tienda.py)
+    nuevos = [r for r in nuevos if not es_fuera_de_tienda(r['item_id'])]
     for r in nuevos:
         del r['user_product_id']
 

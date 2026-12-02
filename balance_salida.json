@@ -794,8 +794,8 @@
   },
   {
     "fecha": "2026-11-20",
-    "total_stock_valorizado": 10727731.0,
-    "total_stock_recibido": 7825597.96,
+    "total_stock_valorizado": 9977731.0,
+    "total_stock_recibido": 7183927.96,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -803,12 +803,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -3831506.84
+    "balance_salida": -4473176.84
   },
   {
     "fecha": "2026-11-21",
-    "total_stock_valorizado": 11765176.0,
-    "total_stock_recibido": 8443417.66,
+    "total_stock_valorizado": 11015176.0,
+    "total_stock_recibido": 7801747.66,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -816,12 +816,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -3213687.14
+    "balance_salida": -3855357.14
   },
   {
     "fecha": "2026-11-22",
-    "total_stock_valorizado": 11181721.0,
-    "total_stock_recibido": 8025312.76,
+    "total_stock_valorizado": 10431721.0,
+    "total_stock_recibido": 7383642.76,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -829,12 +829,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -3631792.04
+    "balance_salida": -4273462.04
   },
   {
     "fecha": "2026-11-23",
-    "total_stock_valorizado": 10492921.0,
-    "total_stock_recibido": 7539954.04,
+    "total_stock_valorizado": 9742921.0,
+    "total_stock_recibido": 6898284.04,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -842,12 +842,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -4117150.76
+    "balance_salida": -4758820.76
   },
   {
     "fecha": "2026-11-24",
-    "total_stock_valorizado": 10171088.0,
-    "total_stock_recibido": 7313031.92,
+    "total_stock_valorizado": 9421088.0,
+    "total_stock_recibido": 6671361.92,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -855,12 +855,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -4344072.88
+    "balance_salida": -4985742.88
   },
   {
     "fecha": "2026-11-25",
-    "total_stock_valorizado": 7372055.0,
-    "total_stock_recibido": 5452619.42,
+    "total_stock_valorizado": 6622055.0,
+    "total_stock_recibido": 4810949.42,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -868,12 +868,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -6204485.38
+    "balance_salida": -6846155.38
   },
   {
     "fecha": "2026-11-26",
-    "total_stock_valorizado": 6818555.0,
-    "total_stock_recibido": 5058891.92,
+    "total_stock_valorizado": 6068555.0,
+    "total_stock_recibido": 4417221.92,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -881,12 +881,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -6598212.88
+    "balance_salida": -7239882.88
   },
   {
     "fecha": "2026-11-27",
-    "total_stock_valorizado": 6233014.0,
-    "total_stock_recibido": 4720111.7,
+    "total_stock_valorizado": 5428014.0,
+    "total_stock_recibido": 4032416.7,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -894,12 +894,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -6936993.1
+    "balance_salida": -7624688.1
   },
   {
     "fecha": "2026-11-28",
-    "total_stock_valorizado": 6543022.0,
-    "total_stock_recibido": 4967844.84,
+    "total_stock_valorizado": 5738022.0,
+    "total_stock_recibido": 4280149.84,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -907,12 +907,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -6689259.96
+    "balance_salida": -7376954.96
   },
   {
     "fecha": "2026-11-29",
-    "total_stock_valorizado": 5206852.0,
-    "total_stock_recibido": 3907863.1,
+    "total_stock_valorizado": 5107852.0,
+    "total_stock_recibido": 3823218.1,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -920,12 +920,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -7749241.7
+    "balance_salida": -7833886.7
   },
   {
     "fecha": "2026-11-30",
-    "total_stock_valorizado": 4825712.0,
-    "total_stock_recibido": 3626578.1,
+    "total_stock_valorizado": 4726712.0,
+    "total_stock_recibido": 3541933.1,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -933,12 +933,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -8030526.7
+    "balance_salida": -8115171.7
   },
   {
     "fecha": "2026-12-01",
-    "total_stock_valorizado": 9283277.0,
-    "total_stock_recibido": 8015100.61,
+    "total_stock_valorizado": 9184277.0,
+    "total_stock_recibido": 7923278.11,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -946,12 +946,12 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -3642004.19
+    "balance_salida": -3733826.69
   },
   {
     "fecha": "2026-12-02",
-    "total_stock_valorizado": 7247867.0,
-    "total_stock_recibido": 6258529.87,
+    "total_stock_valorizado": 7148867.0,
+    "total_stock_recibido": 6166707.37,
     "autonomos": 107789.2,
     "autonomos_fecha_pago": "2026-11-10",
     "iibb": 166472.15,
@@ -959,6 +959,6 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -5398574.93
+    "balance_salida": -5490397.43
   }
 ]
