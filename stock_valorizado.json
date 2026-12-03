@@ -12214,21 +12214,21 @@
   },
   {
     "fecha": "2026-12-03",
-    "item_id": "MLA3283469316",
+    "item_id": "MLA1778680761",
     "sku": "50006",
-    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
-    "stock": 250,
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg Sin Palo",
+    "stock": 211,
     "precio": 12400,
-    "importe": 3100000
+    "importe": 2616400
   },
   {
     "fecha": "2026-12-03",
     "item_id": "MLA2090592693",
     "sku": "50038",
     "producto": "Proteína Isolada Hidrolizada Gold Nutrition 908 G Gourmet Milk Chocolate",
-    "stock": 17,
+    "stock": 16,
     "precio": 107011.0,
-    "importe": 1819187.0
+    "importe": 1712176.0
   },
   {
     "fecha": "2026-12-03",
@@ -12238,14 +12238,5 @@
     "stock": 49,
     "precio": 32750,
     "importe": 1604750
-  },
-  {
-    "fecha": "2026-12-03",
-    "item_id": "MLA2090594323",
-    "sku": "50039",
-    "producto": "Whey Protein Gold Nutrition 2 Libras Suplementos Proteína 100% Sabor Vainilla Gourmet",
-    "stock": 4,
-    "precio": 85035.0,
-    "importe": 340140.0
   }
 ]
