@@ -10033,15 +10033,15 @@
   },
   {
     "fecha": "2026-12-04",
-    "item_id": "MLA1803968517",
+    "item_id": "MLA3372513504",
     "sku": "50006",
-    "producto": "Yerba Mate Canarias Tradicional 1 Kg Sin Palo",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
     "precio": 15475.2,
     "comision": 6808.08,
     "envio_absorbido": 0.0,
     "recibis": 8667.12,
-    "stock": 176,
-    "recibis_total": 1525413.12
+    "stock": 115,
+    "recibis_total": 996718.8
   },
   {
     "fecha": "2026-12-04",
@@ -10057,14 +10057,14 @@
   },
   {
     "fecha": "2026-12-04",
-    "item_id": "MLA2090592693",
+    "item_id": "MLA2090592695",
     "sku": "50038",
-    "producto": "Proteína Isolada Hidrolizada Gold Nutrition 908 G Gourmet Milk Chocolate",
+    "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
     "precio": 107011.0,
     "comision": 16586.7,
     "envio_absorbido": 8790,
     "recibis": 81634.3,
-    "stock": 15,
-    "recibis_total": 1224514.5
+    "stock": 14,
+    "recibis_total": 1142880.2
   }
 ]
