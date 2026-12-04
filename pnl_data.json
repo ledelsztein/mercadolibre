@@ -168,10 +168,10 @@
     "n_ordenes": 534
   },
   "Noviembre": {
-    "ventas": 24129595.8,
+    "ventas": 24109095.8,
     "envios_ingreso": 80850.5,
     "envios_ingreso_flex": 0.0,
-    "cogs": 15730413.36,
+    "cogs": 15717803.95,
     "cargo_venta": 4361681.98,
     "cargo_cupon": 390036.11,
     "egreso_envio": 952980.5,
@@ -193,26 +193,26 @@
     "percepciones": null,
     "iibb": 166472.15,
     "cargo_neto": true,
-    "n_ordenes": 573,
-    "percepciones_estimado": 382843.44999999995
+    "n_ordenes": 572,
+    "percepciones_estimado": 382843.45
   },
-  "Diciembre (parcial al 2)": {
-    "ventas": 3757580.0,
+  "Diciembre (parcial al 3)": {
+    "ventas": 5078777.0,
     "envios_ingreso": 0.0,
     "envios_ingreso_flex": 0.0,
-    "cogs": 2576346.63,
-    "cargo_venta": 332160.39,
-    "cargo_cupon": 58560.0,
-    "egreso_envio": 83910.0,
-    "egreso_envio_real": 83910.0,
+    "cogs": 3452744.48,
+    "cargo_venta": 493166.09,
+    "cargo_cupon": 85151.75,
+    "egreso_envio": 149440.0,
+    "egreso_envio_real": 149440.0,
     "envio_pasante": 0.0,
-    "publicidad": 30422.68,
-    "publicidad_ventas": 30422.68,
+    "publicidad": 46649.12,
+    "publicidad_ventas": 46649.12,
     "publicidad_pagina": 0.0,
     "mi_pagina": 15999.0,
     "devoluciones": 0.0,
     "cargo_colecta_full": 36158.86,
-    "cargo_almacenamiento_full": 171.15,
+    "cargo_almacenamiento_full": 223.95,
     "adelanto": 69758.1,
     "logistica_flex": 0,
     "otros_log": 0,
@@ -222,8 +222,8 @@
     "percepciones": null,
     "iibb": 0,
     "cargo_neto": true,
-    "n_ordenes": 99,
-    "percepciones_estimado": 382843.44999999995,
+    "n_ordenes": 128,
+    "percepciones_estimado": 382843.45,
     "iibb_estimado": 166472.15
   }
 }

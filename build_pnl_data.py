@@ -33,7 +33,7 @@ PERIODOS = {
     'Septiembre': ('2026-09-01', '2026-09-30', '2026-10-01'),
     'Octubre': ('2026-10-01', '2026-10-31', '2026-11-01'),
     'Noviembre': ('2026-11-01', '2026-11-30', '2026-12-01'),
-    'Diciembre (parcial al 2)': ('2026-12-01', '2026-12-02', None),
+    'Diciembre (parcial al 3)': ('2026-12-01', '2026-12-03', None),
 }
 
 base_ventas = list(json.load(open('base_ventas.json', encoding='utf-8')).values())
