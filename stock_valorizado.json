@@ -12250,29 +12250,29 @@
   },
   {
     "fecha": "2026-12-04",
-    "item_id": "MLA3283469316",
-    "sku": "50006",
-    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
-    "stock": 176,
-    "precio": 12400,
-    "importe": 2182400
+    "item_id": "MLA1977669677",
+    "sku": "50030",
+    "producto": "Creatina Monohidrato Star Nutrition Micronizada 300g Neutro Sin Sabor",
+    "stock": 49,
+    "precio": 32750,
+    "importe": 1604750
   },
   {
     "fecha": "2026-12-04",
     "item_id": "MLA2090592693",
     "sku": "50038",
     "producto": "Proteína Isolada Hidrolizada Gold Nutrition 908 G Gourmet Milk Chocolate",
-    "stock": 15,
+    "stock": 14,
     "precio": 107011.0,
-    "importe": 1605165.0
+    "importe": 1498154.0
   },
   {
     "fecha": "2026-12-04",
-    "item_id": "MLA1977669679",
-    "sku": "50030",
-    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
-    "stock": 49,
-    "precio": 32750,
-    "importe": 1604750
+    "item_id": "MLA3283469316",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "stock": 115,
+    "precio": 12400,
+    "importe": 1426000
   }
 ]
