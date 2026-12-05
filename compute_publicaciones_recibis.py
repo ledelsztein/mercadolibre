@@ -202,7 +202,9 @@ if __name__ == '__main__':
     items = []
     for i in range(0, len(item_ids), 20):
         chunk = item_ids[i:i + 20]
-        d = get('https://api.mercadolibre.com/items', params={'ids': ','.join(chunk)})
+        # El multiget /items?ids= quedo deprecado por ML (403 ResourceDeprecated,
+        # 2026-12-05): se pide cada item por separado, con la misma forma {code, body}.
+        d = [{'code': 200, 'body': get(f'https://api.mercadolibre.com/items/{iid}')} for iid in chunk]
         for entry in d:
             it = entry.get('body', {})
             if entry.get('code') == 200:
