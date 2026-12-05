@@ -1230,5 +1230,13 @@
     "deposito_full_c": 0.0,
     "almacenamiento_full_s": 43.64,
     "almacenamiento_full_c": 52.8
+  },
+  {
+    "fecha": "2026-12-04",
+    "factura": "pendiente fc",
+    "deposito_full_s": 0.0,
+    "deposito_full_c": 0.0,
+    "almacenamiento_full_s": 29.75,
+    "almacenamiento_full_c": 36.0
   }
 ]
