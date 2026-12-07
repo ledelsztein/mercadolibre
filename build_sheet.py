@@ -113,7 +113,7 @@ PERIODOS = [
     ('septiembre', '2026-09-01', '2026-09-30'),
     ('octubre', '2026-10-01', '2026-10-31'),
     ('noviembre', '2026-11-01', '2026-11-30'),
-    ('diciembre', '2026-12-01', '2026-12-05'),
+    ('diciembre', '2026-12-01', '2026-12-06'),
 ]
 mes_label = {m.lower().split(' ')[0]: m for m in meses}
 
