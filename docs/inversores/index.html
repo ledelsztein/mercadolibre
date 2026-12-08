@@ -76,6 +76,12 @@ details{margin:10px 0 0}summary{cursor:pointer;min-height:44px;display:flex;alig
 .circ{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0 18px}
 .paso{border-top:6px solid var(--teal);padding:10px 10px 0 0}.paso b{display:block;font-size:20px;font-weight:800}.paso small{color:var(--mute);font-size:14px;display:block}
 .paso:nth-child(n+5){border-top-color:var(--cla)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.rule p{margin:6px 0 0}.fig1{display:block;font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.b46{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 0}.b46 i{display:block;height:100%;background:var(--cla)}
+table.cmp td,table.cmp th{padding:12px 14px}table.cmp td:first-child{color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:10px 0 0;color:var(--mute)}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}.legend i.dash{background:repeating-linear-gradient(90deg,var(--teal) 0 5px,transparent 5px 9px)}
+.sold{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.sold .meter{grid-column:1/-1;margin:4px 0 0}
 .reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}.reglas .card{margin:0}
 /* hojas */
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 32px));max-height:88vh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
@@ -122,10 +128,15 @@ dialog[open]{display:flex;flex-direction:column}
 <main><div class="wrap">
 
 <section id="v-resumen">
+  <div class="chips" id="fRes" role="group" aria-label="Ver por inversor"></div>
   <div class="kpis" id="kres"></div>
   <div id="alertas"></div>
+  <h2 id="evoT">Evolución</h2>
+  <div class="card"><div class="fig"><svg id="evo" role="img" aria-label="Evolución del valor de la inversión"></svg></div>
+    <div class="legend"><span><i style="background:var(--cla)"></i>Valor real (capital + ganancia acreditada)</span><span><i class="dash"></i>Máximo posible si cada mes llega al tope</span></div></div>
+  <div id="vendido"></div>
   <h2>Lo que vence cada mes</h2>
-  <p class="mute">Como máximo: capital más ganancia a devolver si cada inversor retira al vencimiento y todos los meses llegan al tope del 5%, más lo que cobran mes a mes los planes de 6 meses.</p>
+  <p class="mute">Como máximo: lo que habría que devolver si se retira todo al vencimiento y cada mes llega al tope.</p>
   <div class="card bars" id="venc"></div>
 </section>
 
@@ -150,27 +161,31 @@ dialog[open]{display:flex;flex-direction:column}
 </section>
 
 <section id="v-circuito" hidden>
-  <h2 style="margin-top:0">El circuito de un lote: la plata vuelve de a poco entre el día 14 y el 21</h2>
+  <h2 style="margin-top:0">Cómo funciona</h2>
   <div class="circ">
-    <div class="paso"><b>Día 0</b>Se paga al proveedor<small>Por adelantado, con la plata de quienes financian el lote</small></div>
-    <div class="paso"><b>Día 3–5</b>Entra a Full<small>Disponible para vender en Mercado Libre</small></div>
-    <div class="paso"><b>Día 5–11</b>Se vende<small>~65 unidades por día; un lote de ~450 u dura ~7 días</small></div>
-    <div class="paso"><b>+1 día</b>Se entrega<small>Full entrega en 24 horas como máximo</small></div>
-    <div class="paso"><b>+8 días</b>ML libera la plata<small>A los 8 días de cada entrega</small></div>
-    <div class="paso"><b>Día 14–21</b>Vuelve la plata<small>De a poco: lo vendido cada día se cobra 9 días después</small></div>
+    <div class="paso"><b>Día 0</b>Pago al proveedor</div>
+    <div class="paso"><b>Día 3–5</b>Entra a Full</div>
+    <div class="paso"><b>Día 5–11</b>Se vende</div>
+    <div class="paso"><b>+1</b>Se entrega</div>
+    <div class="paso"><b>+8</b>ML paga</div>
+    <div class="paso"><b>Día 14–21</b>Vuelve la plata</div>
   </div>
-  <p>La plata no vuelve toda junta: lo que se vende el día 5 se cobra el día 14, y lo del día 11, el 20 o 21. El lote siguiente hay que pagarlo antes de que el anterior se agote (alrededor del día 6), cuando todavía no volvió nada. Por eso, con <b>un lote por semana</b>, hay <b>unos 3 lotes de capital en circulación al mismo tiempo</b>: uno pagado y en camino, uno vendiéndose en Full y uno esperando que ML libere la plata. Desde el cuarto lote, la plata que vuelve del primero alcanza para pagarlo.</p>
-  <p>Comprar lotes más chicos y más seguidos (cada 3 o 4 días en vez de cada 7) deja menos plata parada, aunque cada envío a Full tiene su costo.</p>
-  <div class="reglas">
-    <div class="card"><h3>Inversión mínima: un lote</h3><p>El aporte mínimo de cada plan es el costo de un lote estándar: <b id="minTxt"></b>. Así cada inversor puede financiar por sí solo, como mínimo, una compra completa.</p></div>
-    <div class="card"><h3>Cómo se reparte la ganancia: 40 / 60</h3><p>De la ganancia de cada lote, la parte que financió cada inversor se reparte <b>40% para el inversor y 60% para Deleite</b>. La parte que financia Deleite con capital propio es 100% de Deleite.</p><p class="mute">Ganancia del lote = lo que libera ML − costo de la yerba − percepciones, IIBB e IVA − otros costos del lote (Full, publicidad).</p></div>
-    <div class="card"><h3>Tope del 5% mensual, sin mínimo</h3><p>Lo que recibe cada inversor en un mes calendario tiene un <b>tope del 5% de su capital</b>; lo que lo supera queda para Deleite. <b>No hay mínimo garantizado</b>: si un mes la ganancia no alcanza, se paga lo que corresponda según el 40%, aunque sea menos del 5% o nada.</p><p class="mute">Con los márgenes de nov 2026, un lote estándar gana ~$348.000; el 40% suele llegar al tope del 5% cuando la plata rota ~1,5 veces por mes.</p></div>
-    <div class="card"><h3>Capital garantizado</h3><p>Si un lote da pérdida, el inversor no recibe ganancia por ese lote, pero <b>su capital no se toca</b>: la pérdida la absorbe Deleite.</p></div>
-    <div class="card"><h3>Plan 6 meses · no reinvierte</h3><p>La ganancia acreditada se cobra mes a mes o toda junta al final, según lo acordado. No vuelve a invertirse. A los 6 meses se devuelve el capital.</p></div>
-    <div class="card"><h3>Plan 12 meses · reinvierte (compuesto)</h3><p>La ganancia de cada mes se suma al capital: financia lotes y el tope del mes siguiente se calcula sobre el total. Todo se cobra al final de los 12 meses.</p><p class="mute">Con $1.000.000, si todos los meses llega al tope: $1.795.856 al mes 12. Es el máximo posible, no un monto asegurado.</p></div>
-    <div class="card"><h3>Salida y renovación</h3><p>Los planes no se interrumpen antes del vencimiento. <b>Hay que avisar con 30 días de anticipación</b> qué se hace al vencer: retirar todo, renovar todo o retirar las ganancias y renovar el capital.</p><p class="mute">El valor de cada inversión crece todos los días: el interés del mes en curso se reparte en partes iguales entre sus días.</p></div>
-    <div class="card"><h3>Lotes y facturas</h3><p>Un lote es una compra de yerba que se paga junta, entra junta a Full y la financian las mismas personas. Lleva el número de factura del proveedor; una factura puede cubrir varios lotes. Se registran todos, también los que paga Deleite con capital propio. La mercadería es de Deleite: el inversor participa de la ganancia de los lotes que financia.</p><p class="mute">Referencias de nov 2026: costo $8.631/u, ML libera ~$9.958/u, ganancia ~$765/u después de percepciones, IIBB e IVA.</p></div>
+  <p class="mute">Un lote por semana · unos 3 lotes en circulación a la vez · la plata de cada inversor pasa de un lote al siguiente.</p>
+  <div class="rules">
+    <div class="card rule"><b class="fig1">40 / 60</b><div class="b46"><i style="width:40%"></i></div><p>De la ganancia de tu parte del lote: <b>40% para vos</b>, 60% para Deleite.</p></div>
+    <div class="card rule"><b class="fig1">hasta 5%</b><p>Tope por mes. <b>Sin mínimo:</b> si un mes no hay ganancia, no se paga.</p></div>
+    <div class="card rule"><b class="fig1 teal">100%</b><p><b>Capital garantizado.</b> Si un lote pierde, tu capital no se toca.</p></div>
+    <div class="card rule"><b class="fig1" id="minBig"></b><p>Inversión mínima: <b>un lote</b> (<span id="minTxt"></span>).</p></div>
+    <div class="card rule"><b class="fig1">30 días</b><p>Avisar antes del vencimiento: <b>retirar, renovar</b> o retirar ganancias y renovar.</p></div>
   </div>
+  <h2>Los dos planes</h2>
+  <div class="scroll card" style="padding:0"><table class="cmp"><thead><tr><th></th><th>6 meses</th><th>12 meses</th></tr></thead><tbody>
+    <tr><td>La ganancia</td><td>Se cobra mes a mes o al final</td><td>Se reinvierte cada mes</td></tr>
+    <tr><td>Con un lote, como máximo</td><td><b id="max6"></b></td><td><b id="max12"></b></td></tr>
+  </tbody></table></div>
+  <details class="card"><summary>Cómo se calcula la ganancia de un lote</summary>
+    <p>Lo que paga ML − costo de la yerba − percepciones, IIBB e IVA − otros costos (Full, publicidad).</p>
+    <p class="mute">Ejemplo con los números de nov 2026: un lote de 455 u gana ~$348.000; el 40% son ~$139.000. Si en el mes se cobran dos lotes, la suma pasa el tope y se paga el 5%. La parte que pone Deleite con capital propio es 100% de Deleite. La yerba es de Deleite; el inversor participa de la ganancia.</p></details>
 </section>
 
 </div></main>
@@ -253,20 +268,38 @@ function vista(){const h=(location.hash||'#resumen').slice(1),v=VISTAS.includes(
   $$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 addEventListener('hashchange',()=>{vista();scrollTo(0,0)});
 
-function render(){REP=null;reparto();resumen();inversores();lotes();$('#minTxt').textContent=`${cfg().u} unidades × ${fmt(cfg().c)} = ${fmt(minimo())}`;vista();if(sheetCtx?.refresh)sheetCtx.refresh()}
+function render(){REP=null;reparto();resumen();inversores();lotes();$('#minTxt').textContent=`${cfg().u} u × ${fmt(cfg().c)}`;$('#minBig').textContent=fmt(minimo());$('#max6').textContent=fmt(minimo()*1.3);$('#max12').textContent=fmt(minimo()*Math.pow(1.05,12));vista();if(sheetCtx?.refresh)sheetCtx.refresh()}
 
 /* ---------- resumen ---------- */
+let resInv='';
+function serie(p){const c=pc(p),mA=hoy().slice(0,7),o={};let acum=0,real=0;
+  for(const m of mesesPlan(p)){const x=c.R.meses[m];acum+=m<mA?x.cred:Math.max(x.cred,c.r*(c.C+(c.comp?acum:0))*fracMes(p,m));real+=x.cred;o[m]={max:c.C+acum,real:m<=mA?c.C+real:null}}
+  return o}
 function resumen(){
-  const ps=Object.values(S.planes).filter(p=>p.estado!=='cerrado').map(p=>({p,c:pc(p)}));
-  const ab=Object.values(S.lotes).map(lc).filter(c=>c.estado!=='cobrado');
-  $('#kres').innerHTML=[[fmt(ps.reduce((a,x)=>a+x.c.C,0)),'Capital aportado vigente','cla'],[fmt(ps.reduce((a,x)=>a+x.c.saldo,0)),'Valor hoy: lo que debe Deleite','cla'],[fmt(ps.reduce((a,x)=>a+x.c.mes.cred,0)),`Ganancia acreditada este mes (tope ${fmt(ps.reduce((a,x)=>a+x.c.mes.cap,0))})`,''],[fmt(ab.reduce((a,c)=>a+c.costoT,0)),`En ${ab.length} lote${ab.length===1?'':'s'} en curso`,'teal']].map(([b,t,c])=>`<div class="kpi"><b class="${c}">${b}</b><span>${t}</span></div>`).join('');
+  const invs=Object.values(S.inversores).sort((a,b)=>a.nombre.localeCompare(b.nombre));if(resInv&&!S.inversores[resInv])resInv='';
+  $('#fRes').innerHTML=invs.length?[['','Todos'],...invs.map(i=>[i.id,i.nombre])].map(([id,n])=>`<button data-res="${esc(id)}" class="${resInv===id?'on':''}">${esc(n)}</button>`).join(''):'';
+  const ps=Object.values(S.planes).filter(p=>p.estado!=='cerrado'&&(!resInv||p.inv===resInv)).map(p=>({p,c:pc(p)}));
+  const mis=new Set(ps.map(x=>x.p.id)),lotesV=Object.values(S.lotes).filter(l=>!resInv||(l.aportes||[]).some(a=>mis.has(a.plan)));
+  const ab=lotesV.map(lc).filter(c=>c.estado!=='cobrado'),sum=f=>ps.reduce((a,x)=>a+f(x.c),0);
+  $('#kres').innerHTML=(resInv?[[fmt(sum(c=>c.C)),'Capital aportado','cla'],[fmt(sum(c=>c.saldo)),'Valor hoy','cla'],[fmt(sum(c=>c.mes.cred)),`Ganado este mes, de un tope de ${fmt(sum(c=>c.mes.cap))}`,''],[fmt(sum(c=>c.fin)),'Máximo al vencimiento','teal']]
+    :[[fmt(sum(c=>c.C)),'Capital aportado vigente','cla'],[fmt(sum(c=>c.saldo)),'Valor hoy: lo que debe Deleite','cla'],[fmt(sum(c=>c.mes.cred)),`Acreditado este mes, de un tope de ${fmt(sum(c=>c.mes.cap))}`,''],[fmt(ab.reduce((a,c)=>a+c.costoT,0)),`En ${ab.length} lote${ab.length===1?'':'s'} en curso`,'teal']]).map(([b,t,c])=>`<div class="kpi"><b class="${c}">${b}</b><span>${t}</span></div>`).join('');
   const al=[];
   for(const{p,c}of ps){const nd=dias(hoy(),c.ven),n=esc(S.inversores[p.inv]?.nombre);
     if(nd<=0)al.push(`<div class="alert">Venció el plan de <b>${n}</b> el ${fd(c.ven)}: ${fmt(c.saldo)} a devolver o renovar.</div>`);
     else if(hoy()>=c.aviso&&!p.decision)al.push(`<div class="alert"><b>${n}</b>: vence el ${fd(c.ven)} (${nd} días) y no está registrado qué decidió.</div>`);
     else if(nd<=45)al.push(`<div class="alert ok"><b>${n}</b>: vence el ${fd(c.ven)} (${nd} días)${p.decision?' · decidió '+esc(TXT[p.decision]):''}.</div>`)}
-  const sg=sugerido();if(sg)al.push(`<div class="alert ok">Próximo lote: pagarlo alrededor del <b>${fd(sg)}</b>. <a href="#lotes">Ver lotes</a></div>`);
+  const sg=sugerido();if(sg&&!resInv)al.push(`<div class="alert ok">Próximo lote: pagarlo alrededor del <b>${fd(sg)}</b>. <a href="#lotes">Ver lotes</a></div>`);
   $('#alertas').innerHTML=al.join('')||(ps.length?'':'<div class="card"><p style="margin:0">Todavía no hay planes. Empezá cargando un inversor en <a href="#inversores">Inversores</a>.</p></div>');
+  // evolución
+  const ser={};for(const{p}of ps){const o=serie(p);for(const m in o){const t=ser[m]=ser[m]||{max:0,real:0,hay:false};t.max+=o[m].max;if(o[m].real!==null){t.real+=o[m].real;t.hay=true}}}
+  EVO=Object.keys(ser).sort().map(m=>({m,max:ser[m].max,real:ser[m].hay?ser[m].real:null}));
+  $('#evoT').textContent=resInv?'Evolución de '+S.inversores[resInv].nombre:'Evolución de todas las inversiones';drawEvo();
+  // lo que se está vendiendo
+  const h=hoy(),filas=lotesV.map(l=>({l,c:lc(l)})).filter(x=>x.c.estado!=='cobrado'||x.l.cobro>=addD(h,-30)).sort((a,b)=>b.l.pago.localeCompare(a.l.pago)).slice(0,8);
+  $('#vendido').innerHTML=filas.length?`<h2>Lo que se está vendiendo</h2><div class="card">${filas.map(({l,c})=>{
+    const vend=c.estado==='pagado'?0:c.estado==='vendiendo'?Math.min(c.u,VEL*Math.max(0,dias(c.full,h))):c.u;
+    const mio=resInv?(l.aportes||[]).filter(a=>mis.has(a.plan)):null,le=mio?mio.reduce((s,a)=>s+(c.pl?(c.pl[a.plan]||0):PART*a.monto/c.costoT*Math.max(c.G,0)),0):c.G;
+    return`<div class="sold"><span><b>Lote del ${fc(l.pago)}</b> · ${EST[c.estado]}<br><small class="mute">${c.estado==='vendiendo'?'≈ ':''}${vend} de ${c.u} u vendidas${c.estado==='vendiendo'?' (estimado)':''}</small></span><span style="text-align:right">${c.real?'':'≈ '}<b>${fmt(le)}</b><br><small class="mute">${resInv?(c.real?'le tocó':'le toca, sin tope'):'ganancia del lote'}</small></span><div class="meter"><i style="width:${(vend/c.u*100).toFixed(0)}%"></i></div></div>`}).join('')}</div>`:'';
   const meses=[...Array(13)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);return{k:iso(d).slice(0,7),l:MES[d.getMonth()]+' '+String(d.getFullYear()).slice(2),v:0}});
   for(const{p,c}of ps){
     if(p.tipo==='6'&&p.cobro==='mensual'){for(const k of mesesPlan(p)){const m=meses.find(x=>x.k===k);if(m)m.v+=Math.max(c.R.meses[k].cred,c.R.meses[k].cap)}const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.C-c.pk}
@@ -274,6 +307,18 @@ function resumen(){
   const mx=Math.max(...meses.map(m=>m.v),1);
   $('#venc').innerHTML=meses.map(m=>`<div class="b"><span>${m.l}</span><span><i style="width:${(m.v/mx*100).toFixed(1)}%"></i></span><span>${m.v?fmt(m.v):'—'}</span></div>`).join('');
 }
+let EVO=[];const svg=$('#evo');
+function drawEvo(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  if(!EVO.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="var(--mute)">Sin planes todavía</text>`;return}
+  const mn=Math.min(...EVO.map(e=>Math.min(e.max,e.real??e.max)))*0.97,mx=Math.max(...EVO.map(e=>e.max))*1.03,L=W<520?52:72,R=12,T=14,B=30,n=Math.max(EVO.length-1,1);
+  const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn||1)),cm=v=>(v/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})+'M';
+  let g='';for(let t=0;t<=3;t++){const v=mn+(mx-mn)*t/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${cm(v)}</text>`}
+  const paso=Math.ceil(EVO.length/(W<520?4:8));EVO.forEach((e,i)=>{if(i%paso===0||i===EVO.length-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${nomMes(e.m)}</text>`});
+  const pm=EVO.map((e,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(e.max).toFixed(1)).join(' ');
+  const rs=EVO.map((e,i)=>({e,i})).filter(o=>o.e.real!==null),pr=rs.map((o,k)=>(k?'L':'M')+x(o.i).toFixed(1)+' '+y(o.e.real).toFixed(1)).join(' ');
+  const last=rs[rs.length-1];
+  svg.innerHTML=g+`<path d="${pm}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 5"/><path d="${pr}" fill="none" stroke="var(--cla)" stroke-width="3"/>`+(last?`<circle cx="${x(last.i)}" cy="${y(last.e.real)}" r="5" fill="var(--cla)"/>`:'');}
+new ResizeObserver(drawEvo).observe(svg);
 
 /* ---------- inversores ---------- */
 function inversores(){
@@ -401,6 +446,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('click',async e=>{
   const lot=e.target.closest('.lcard');if(lot){hojaDetalle(lot.dataset.lot);return}
   const inv=e.target.closest('[data-inv]');if(inv){selInv=inv.dataset.inv;render();scrollTo(0,0);return}
+  const rf=e.target.closest('[data-res]');if(rf){resInv=rf.dataset.res;resumen();return}
   const f=e.target.closest('#filtro [data-f]');if(f){filtro=f.dataset.f;lotes();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,ctx=sheetCtx;
   switch(a){
