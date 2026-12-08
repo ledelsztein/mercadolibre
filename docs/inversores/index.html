@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inversores Deleite</title>
+<meta name="claude:search" content="Registro de préstamos de inversores para un negocio: aportes, interés mensual compuesto, reinversión, pagos de ganancias y retiros de capital por persona. Muestra el capital adeudado, el interés comprometido por mes, un gráfico de la obligación proyectada contra la ganancia del negocio y un simulador de rendimiento. Parecido a una planilla de cuenta corriente o libro de deudas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, de planilla financiera seria; dice primero cuánto se debe.
+   IDEA: la libreta de cuenta corriente de un acreedor, como gráfico de diario.
+   PICTURE: línea de interés mensual comprometido subiendo contra la ganancia mensual de Deleite.
+   COLOUR and TYPE: rosa pálido, tinta, teal (lo que entra), claret (lo que se debe); Libre Franklin.
+   LAYOUT: cifras clave + gráfico arriba, inversores, detalle, simulador, números del negocio. */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff4f0,#271d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#6b5e58,#b5a59d);--line:light-dark(#e8c4ba,#43342e);--teal:light-dark(#0d7680,#4fb3bc);--cla:light-dark(#990f3d,#e0597f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800;text-wrap:balance}
+p{margin:0 0 12px;max-width:70ch}.mute{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0}
+.kpi{background:var(--card);padding:14px 16px}.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;white-space:nowrap}.kpi span{font-size:14px;color:var(--mute)}
+.cla{color:var(--cla)}.teal{color:var(--teal)}
+.fig{position:relative;min-height:320px;background:var(--card);border:1px solid var(--line)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:8px 0 0}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+table{width:100%;border-collapse:collapse;background:var(--card)}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sel td{background:light-dark(#ffd3c7,#3a2a24)}tr.tot td{font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}button.del{border-color:var(--cla);color:var(--cla)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:4px;width:100%}
+label{display:block;font-size:14px;color:var(--mute)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:16px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.alert{border-left:4px solid var(--cla);padding:10px 14px;background:var(--card);margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+  <h1 id="titulo">Inversores de Deleite</h1>
+  <p class="mute" id="estado">Conectando con el registro…</p>
+  <div class="kpis">
+    <div class="kpi"><b class="cla" id="k-saldo">$0</b><span>Saldo adeudado hoy (capital + ganancias reinvertidas)</span></div>
+    <div class="kpi"><b class="cla" id="k-int">$0</b><span>Interés que se genera por mes al saldo actual</span></div>
+    <div class="kpi"><b id="k-pend">$0</b><span>Interés devengado sin liquidar a hoy</span></div>
+    <div class="kpi"><b class="teal" id="k-pag">$0</b><span>Pagado en efectivo a inversores (acumulado)</span></div>
+  </div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Interés mensual comprometido proyectado contra ganancia mensual de Deleite"></svg></div>
+  <div class="legend"><span><i style="background:var(--cla)"></i>Interés mensual a pagar si todos reinvierten (cartera + monto simulado)</span><span><i style="background:var(--teal)"></i>Ganancia mensual de referencia de Deleite</span></div>
+  <div class="form">
+    <div><label for="ref">Ganancia mensual de referencia ($)</label><input id="ref" type="number" step="any" value="759000"></div>
+    <div><label for="simM">Monto adicional a simular ($)</label><input id="simM" type="number" step="any" value="0"></div>
+    <div><label for="simT">Tasa mensual simulada (%)</label><input id="simT" type="number" step="0.5" value="5"></div>
+  </div>
+  <p class="mute">Referencia por defecto: $759.000, el promedio de sep–nov 2026 de Resultado Neto menos una estimación de IVA a pagar, antes de Ganancias (ver abajo). Cuando la línea roja pasa a la verde, los intereses se comen toda la ganancia actual del negocio.</p>
+  <div id="alertas"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Inversores</h2>
+  <div class="scroll"><table class="stack" id="tabla"><thead><tr><th>Inversor</th><th class="n">Capital</th><th class="n">Ganancias reinvertidas</th><th class="n">Saldo</th><th class="n">Tasa</th><th class="n">Devengado</th><th>Salida desde</th><th class="n">Cobrado</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel">
+    <h2 style="font-size:19px">Nuevo inversor</h2>
+    <form id="fInv" class="form">
+      <div><label for="iNom">Nombre</label><input id="iNom" required></div>
+      <div><label for="iMonto">Aporte inicial ($)</label><input id="iMonto" type="number" min="0" step="any" required></div>
+      <div><label for="iFecha">Fecha del aporte</label><input id="iFecha" type="date" required></div>
+      <div><label for="iTasa">Tasa mensual (%)</label><input id="iTasa" type="number" step="0.1" value="5" required></div>
+      <div><label for="iPlazo">Plazo mínimo (meses)</label><input id="iPlazo" type="number" min="1" value="10" required></div>
+      <div><label for="iModo">Por defecto cada mes</label><select id="iModo"><option value="reinv">Reinvierte</option><option value="pago">Cobra el interés</option></select></div>
+      <div><button class="pri" type="submit">Agregar</button></div>
+    </form>
+  </div>
+  <div id="detalle"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div>
+    <h2>Simulador para un inversor</h2>
+    <div class="form">
+      <div><label for="sC">Capital ($)</label><input id="sC" type="number" step="any" value="1000000"></div>
+      <div><label for="sT">Tasa mensual (%)</label><input id="sT" type="number" step="0.5" value="5"></div>
+      <div><label for="sN">Meses</label><input id="sN" type="number" min="1" max="36" value="10"></div>
+      <div><label for="sR">% del interés que reinvierte</label><input id="sR" type="number" min="0" max="100" step="10" value="100"></div>
+    </div>
+    <div class="kpis" id="simOut"></div>
+  </div>
+  <div>
+    <h2>Lo que dicen los números (sep–nov 2026)</h2>
+    <div class="scroll"><table><thead><tr><th>Millones de $</th><th class="n">Sep</th><th class="n">Oct</th><th class="n">Nov*</th><th class="n">Prom.</th></tr></thead><tbody id="pnl"></tbody></table></div>
+    <p class="mute" style="margin-top:8px">Base con IVA, como el tablero. *Percepciones de noviembre estimadas. IVA a pagar estimado: 21/121 de (ingresos − costos con IVA), suponiendo factura A en todo; no está en el tablero, confirmarlo con el contador. No incluye Ganancias ni sueldo propio. Rendimiento marginal: lo que deja cada $ puesto en mercadería por vuelta, después de comisiones, envíos, percepciones, IIBB e IVA.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-AR');
+const fmtM=n=>(n/1e6).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const dias=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const addM=(s,m)=>{const d=pd(s);d.setMonth(d.getMonth()+m);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+// meses calendario entre a y b; la fracción del último mes va por días/30
+const mf=(a,b)=>{let k=0;while(addM(a,k+1)<=b)k++;return k+dias(addM(a,k),b)/30};
+const fd=s=>{const d=pd(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const TIPOS={aporte:'Aporte',interes:'Interés',retiro_gan:'Retiro de ganancias',retiro_cap:'Retiro de capital'};
+
+let inv={},mov={},db=null,sel=null;
+$('#iFecha').value=hoy();
+
+const movsDe=id=>Object.values(mov).filter(m=>m.inv===id).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.creado-b.creado);
+function estado(i,hasta=hoy()){
+  const ms=movsDe(i.id);let cap=0,gan=0,cobr=0,gen=0,desde=null,dev=0,ini=null;
+  for(const m of ms){
+    if(desde&&m.fecha>desde){dev+=(cap+gan)*i.tasa/100*(mf(ini,m.fecha)-mf(ini,desde));desde=m.fecha}
+    if(m.tipo==='aporte'){cap+=m.monto;if(!desde)desde=ini=m.fecha}
+    else if(m.tipo==='interes'){gen+=m.monto;dev=0;desde=ini=m.fecha;if(m.modo==='reinv')gan+=m.monto;else cobr+=m.monto}
+    else if(m.tipo==='retiro_gan'){gan-=m.monto;cobr+=m.monto}
+    else if(m.tipo==='retiro_cap'){cap-=m.monto;cobr+=m.monto}
+  }
+  if(desde&&hasta>desde)dev+=(cap+gan)*i.tasa/100*(mf(ini,hasta)-mf(ini,desde));
+  const primero=ms.find(m=>m.tipo==='aporte');
+  return{cap,gan,saldo:cap+gan,cobr,gen,dev,ultima:desde,salida:primero?addM(primero.fecha,i.plazo):null,ms};
+}
+
+function render(){
+  const lista=Object.values(inv).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  let T={cap:0,gan:0,saldo:0,dev:0,cobr:0,int:0};
+  const filas=lista.map(i=>{const e=estado(i);for(const k of['cap','gan','saldo','dev','cobr'])T[k]+=e[k];T.int+=e.saldo*i.tasa/100;
+    const hab=e.salida&&e.salida<=hoy();
+    return`<tr data-id="${esc(i.id)}" class="${sel===i.id?'sel':''}" style="cursor:pointer"><td><b>${esc(i.nombre)}</b> <span class="mute">${i.modo==='reinv'?'reinvierte':'cobra'}</span></td><td class="n">${fmt(e.cap)}</td><td class="n">${fmt(e.gan)}</td><td class="n"><b>${fmt(e.saldo)}</b></td><td class="n">${esc(i.tasa)}%</td><td class="n">${fmt(e.dev)}</td><td>${e.salida?fd(e.salida):'—'} ${hab?'<span class="tag teal">habilitada</span>':''}</td><td class="n">${fmt(e.cobr)}</td></tr>`}).join('');
+  $('#tabla tbody').innerHTML=lista.length?filas+`<tr class="tot"><td>Total</td><td class="n">${fmt(T.cap)}</td><td class="n">${fmt(T.gan)}</td><td class="n">${fmt(T.saldo)}</td><td></td><td class="n">${fmt(T.dev)}</td><td></td><td class="n">${fmt(T.cobr)}</td></tr>`:`<tr><td colspan="8" class="mute">Todavía no hay inversores. Cargá el primero abajo; la tabla se completa sola.</td></tr>`;
+  $('#k-saldo').textContent=fmt(T.saldo);$('#k-int').textContent=fmt(T.int);$('#k-pend').textContent=fmt(T.dev);$('#k-pag').textContent=fmt(T.cobr);
+  alertas(lista,T);renderDet();draw();
+}
+
+function alertas(lista,T){
+  const ref=+$('#ref').value||0,out=[];
+  if(T.int>ref&&ref>0)out.push(`El interés mensual comprometido (${fmt(T.int)}) ya supera la ganancia mensual de referencia (${fmt(ref)}).`);
+  else if(ref>0&&T.int>ref*.5)out.push(`El interés mensual comprometido es ${Math.round(T.int/ref*100)}% de la ganancia mensual de referencia.`);
+  const prox=lista.map(i=>({i,e:estado(i)})).filter(x=>x.e.salida&&x.e.saldo>0&&dias(hoy(),x.e.salida)<=30);
+  if(prox.length)out.push('Salida habilitada o a menos de 30 días: '+prox.map(x=>`${esc(x.i.nombre)} (${fmt(x.e.saldo)}, ${fd(x.e.salida)})`).join('; ')+'. Tener ese efectivo disponible por si deciden salir.');
+  $('#alertas').innerHTML=out.map(t=>`<div class="alert">${t}</div>`).join('');
+}
+
+function renderDet(){
+  const i=inv[sel];if(!i){$('#detalle').innerHTML='<p class="mute" style="margin-top:12px">Tocá un inversor para ver sus movimientos, liquidar el mes o registrar un retiro.</p>';return}
+  const e=estado(i);let s=0;
+  const rows=e.ms.map(m=>{const efecto=m.tipo==='aporte'||(m.tipo==='interes'&&m.modo==='reinv')?m.monto:m.tipo==='interes'?0:-m.monto;s+=efecto;
+    return`<tr><td>${fd(m.fecha)}</td><td>${TIPOS[m.tipo]}${m.tipo==='interes'?(m.modo==='reinv'?' · reinvertido':' · pagado'):''}${m.nota?' <span class="mute">'+esc(m.nota)+'</span>':''}</td><td class="n">${fmt(m.monto)}</td><td class="n">${fmt(s)}</td><td><button class="del" data-del="${esc(m.id)}" aria-label="Borrar movimiento">Borrar</button></td></tr>`}).join('');
+  $('#detalle').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(i.nombre)}</h2><button class="del" id="bBorrarInv">Borrar inversor</button></div>
+  <p class="mute">Tasa ${esc(i.tasa)}% mensual · plazo mínimo ${esc(i.plazo)} meses · salida desde ${e.salida?fd(e.salida):'—'} · última liquidación ${e.ultima?fd(e.ultima):'—'} · interés total generado ${fmt(e.gen)}</p>
+  <h2 style="font-size:19px">Liquidar interés</h2>
+  <div class="form"><div><label for="lF">Hasta la fecha</label><input id="lF" type="date" value="${hoy()}"></div><div><label>Interés del período</label><b id="lM" style="font-size:22px">${fmt(e.dev)}</b></div>
+  <div><label for="lModo">Qué hace</label><select id="lModo"><option value="reinv"${i.modo==='reinv'?' selected':''}>Reinvierte</option><option value="pago"${i.modo==='pago'?' selected':''}>Lo cobra</option></select></div><div><button class="pri" id="bLiq">Liquidar</button></div></div>
+  <h2 style="font-size:19px">Otro movimiento</h2>
+  <div class="form"><div><label for="mT">Tipo</label><select id="mT"><option value="aporte">Aporte</option><option value="retiro_gan">Retiro de ganancias</option><option value="retiro_cap">Retiro de capital</option></select></div>
+  <div><label for="mM">Monto ($)</label><input id="mM" type="number" min="0" step="any"></div><div><label for="mF">Fecha</label><input id="mF" type="date" value="${hoy()}"></div><div><label for="mN">Nota</label><input id="mN"></div><div><button class="pri" id="bMov">Registrar</button></div></div>
+  <p class="mute">Liquidá el interés antes de registrar un retiro, así el período queda cerrado con el saldo correcto. Disponible: ganancias ${fmt(e.gan)} · capital ${fmt(e.cap)}.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Movimiento</th><th class="n">Monto</th><th class="n">Saldo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="mute" id="msg"></p></div>`;
+}
+
+async function guardar(col,obj){if(col==='inversores')inv[obj.id]=obj;else mov[obj.id]=obj;render();
+  if(db)try{await db.collection(col).doc(obj.id).set(obj)}catch(err){$('#estado').textContent='No se pudo guardar: '+err.message}}
+async function borrar(col,id){if(col==='inversores')delete inv[id];else delete mov[id];render();
+  if(db)try{await db.collection(col).doc(id).delete()}catch(err){$('#estado').textContent='No se pudo borrar: '+err.message}}
+
+$('#fInv').addEventListener('submit',ev=>{ev.preventDefault();const id=uid(),f=$('#iFecha').value;
+  guardar('inversores',{id,nombre:$('#iNom').value.trim(),tasa:+$('#iTasa').value,plazo:+$('#iPlazo').value,modo:$('#iModo').value,creado:Date.now()});
+  guardar('movimientos',{id:uid(),inv:id,tipo:'aporte',monto:+$('#iMonto').value,fecha:f,creado:Date.now()});sel=id;ev.target.reset();$('#iFecha').value=hoy();$('#iTasa').value=5;$('#iPlazo').value=10;render()});
+$('#tabla').addEventListener('click',ev=>{const tr=ev.target.closest('tr[data-id]');if(tr){sel=tr.dataset.id;render()}});
+let confirmar=null;
+$('#detalle').addEventListener('click',ev=>{const i=inv[sel];if(!i)return;const t=ev.target,msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+  if(t.id==='bLiq'){const f=$('#lF').value,e=estado(i,f);if(!e.ultima||f<=e.ultima)return msg('La fecha tiene que ser posterior a la última liquidación.');
+    if(e.dev<=0)return msg('No hay interés para liquidar.');guardar('movimientos',{id:uid(),inv:i.id,tipo:'interes',modo:$('#lModo').value,monto:Math.round(e.dev*100)/100,fecha:f,creado:Date.now()})}
+  if(t.id==='bMov'){const tp=$('#mT').value,m=+$('#mM').value,e=estado(i);if(!(m>0))return msg('Poné un monto.');
+    if(tp==='retiro_gan'&&m>e.gan+0.01)return msg('Supera las ganancias reinvertidas ('+fmt(e.gan)+').');
+    if(tp==='retiro_cap'&&m>e.cap+0.01)return msg('Supera el capital ('+fmt(e.cap)+').');
+    guardar('movimientos',{id:uid(),inv:i.id,tipo:tp,monto:m,fecha:$('#mF').value,nota:$('#mN').value.trim(),creado:Date.now()})}
+  if(t.dataset.del){if(confirmar!==t.dataset.del){confirmar=t.dataset.del;t.textContent='¿Seguro?';return}borrar('movimientos',t.dataset.del);confirmar=null}
+  if(t.id==='bBorrarInv'){if(confirmar!=='inv'){confirmar='inv';t.textContent='Tocá de nuevo para borrar todo';return}
+    movsDe(i.id).forEach(m=>borrar('movimientos',m.id));borrar('inversores',i.id);sel=null;confirmar=null;render()}
+});
+$('#detalle').addEventListener('input',ev=>{if(ev.target.id==='lF'&&inv[sel]){const e=estado(inv[sel],ev.target.value);$('#lM').textContent=fmt(e.ultima&&ev.target.value>e.ultima?e.dev:0)}});
+['#ref','#simM','#simT'].forEach(s=>$(s).addEventListener('input',()=>{render();try{localStorage.setItem('inv-ref',$('#ref').value)}catch{}}));
+try{const r=localStorage.getItem('inv-ref');if(r)$('#ref').value=r}catch{}
+
+const s=$('#chart');
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const lista=Object.values(inv),N=12,ref=+$('#ref').value||0,sm=+$('#simM').value||0,st=(+$('#simT').value||0)/100;
+  const pts=[...Array(N+1)].map((_,k)=>lista.reduce((a,i)=>{const e=estado(i);return a+e.saldo*Math.pow(1+i.tasa/100,k)*i.tasa/100},0)+sm*Math.pow(1+st,k)*st);
+  const max=Math.max(ref,...pts,1)*1.12,L=W<520?44:72,R=16,Tp=20,B=34,x=k=>L+(W-L-R)*k/N,y=v=>Tp+(H-Tp-B)*(1-v/max);
+  let g='';for(let t=0;t<=4;t++){const v=max*t/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${(v/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})}M</text>`}
+  for(let k=0;k<=N;k+=W<520?3:1)g+=`<text x="${x(k)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${k===0?'hoy':'m'+k}</text>`;
+  const path=pts.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  const cruce=pts.findIndex(v=>v>ref);
+  s.innerHTML=g+(ref?`<line x1="${L}" x2="${W-R}" y1="${y(ref)}" y2="${y(ref)}" stroke="var(--teal)" stroke-width="3"/>`:'')+
+   `<path d="${path}" fill="none" stroke="var(--cla)" stroke-width="3"/>`+pts.map((v,k)=>`<circle cx="${x(k)}" cy="${y(v)}" r="3" fill="var(--cla)"/>`).join('')+
+   (pts[0]===0&&pts[N]===0?`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="var(--mute)">Cargá inversores o un monto a simular para ver la curva</text>`:'')+
+   (cruce>=0&&ref?`<text x="${Math.min(x(cruce)+6,W-R-150)}" y="${y(ref)-8}" font-size="13" fill="var(--cla)" font-weight="600">supera la ganancia en ${cruce===0?'hoy':'m'+cruce}</text>`:'');
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function sim(){const C=+$('#sC').value||0,t=(+$('#sT').value||0)/100,n=Math.min(+$('#sN').value||0,36),r=(+$('#sR').value||0)/100;
+  let sal=C,cob=0,tot=0;for(let k=0;k<n;k++){const it=sal*t;tot+=it;sal+=it*r;cob+=it*(1-r)}
+  const efa=(Math.pow(1+t,12)-1)*100;
+  $('#simOut').innerHTML=[[fmt(sal),'Saldo al final (se puede retirar)'],[fmt(cob),'Cobrado en el camino'],[fmt(tot),'Interés total que paga Deleite'],[efa.toLocaleString('es-AR',{maximumFractionDigits:1})+'%','Tasa anual efectiva si reinvierte todo']].map(([b,t])=>`<div class="kpi"><b class="cla">${b}</b><span>${t}</span></div>`).join('')}
+['#sC','#sT','#sN','#sR'].forEach(q=>$(q).addEventListener('input',sim));sim();
+
+const P=[['Ingresos (ventas + envío cobrado)',32.23,21.32,24.19,25.91],['Costo de mercadería (con IVA)',20.49,12.97,15.72,16.39],['Cargos ML (comisión, cupón, envíos, Full, adelanto)',8.75,6.28,5.78,6.94],['Publicidad',.61,.72,.63,.65],['Logística propia',.07,.02,0,.03],['Resultado bruto',2.30,1.33,2.07,1.90],['Autónomos + percepciones + IIBB',.98,.79,.66,.81],['Resultado neto (tablero)',1.33,.54,1.41,1.09],['Margen neto %',4.1,2.5,5.8,4.2],['IVA a pagar (estimado)',.40,.23,.36,.33],['Neto después de IVA',.92,.31,1.05,.76],['Margen después de IVA %',2.9,1.4,4.3,2.9],['Rendimiento marginal por $ en stock %',8.0,8.7,11.3,9.3]];
+$('#pnl').innerHTML=P.map(r=>{const pct=r[0].includes('%'),b=/neto|después|marginal/i.test(r[0]);return`<tr${b?' class="tot"':''}><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${pct?v.toLocaleString('es-AR',{minimumFractionDigits:1})+'%':v.toLocaleString('es-AR',{minimumFractionDigits:2})}</td>`).join('')}</tr>`}).join('');
+
+render();
+(async()=>{
+  const t=setTimeout(()=>{$('#estado').textContent='El registro tarda en responder; lo que cargues puede no guardarse.'},10000);
+  try{db=await claude.use('db')}catch{db=null}
+  if(!db){clearTimeout(t);$('#estado').textContent='Sin conexión al registro: podés probar, pero nada se guarda.';return}
+  let listo=0;const ok=()=>{if(++listo===2){clearTimeout(t);$('#estado').textContent='Registro guardado. Solo vos (y los editores que invites) pueden verlo y modificarlo.'}};
+  const err=e=>{clearTimeout(t);$('#estado').textContent='Error leyendo el registro: '+e.message};
+  db.collection('inversores').onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;inv={};sn.docs.forEach(d=>{const v=d.data();inv[v.id]={...v}});ok();render()},err);
+  db.collection('movimientos').onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;mov={};sn.docs.forEach(d=>{const v=d.data();mov[v.id]={...v}});ok();render()},err);
+})();
+}
+</script>
+</body>
+</html>
