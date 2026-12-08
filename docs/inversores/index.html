@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inversores Deleite</title>
-<meta name="claude:search" content="Registro privado de inversiones de un negocio: inversores, planes a 6 meses con interés simple y a 12 meses con interés compuesto, lotes de mercadería con su factura y quién los financió, y el circuito de días desde el pago al proveedor hasta el cobro. Tarjetas de lotes con línea de tiempo, hojas que se abren desde abajo para cargar datos, navegación inferior en el celular y estado de cuenta para copiar. Parecido a una app de cuentas corrientes o de seguimiento de inversiones.">
+<meta name="claude:search" content="Registro privado de inversiones de un negocio: inversores, planes a 6 meses con interés simple y a 12 meses con interés compuesto, lotes de mercadería con su factura y quién los financió, reparto de la ganancia 40/60 con tope mensual, y el circuito de días desde el pago al proveedor hasta el cobro. Tarjetas de lotes con línea de tiempo, hojas que se abren desde abajo para cargar datos, navegación inferior en el celular y estado de cuenta para copiar. Parecido a una app de cuentas corrientes o de seguimiento de inversiones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -125,7 +125,7 @@ dialog[open]{display:flex;flex-direction:column}
   <div class="kpis" id="kres"></div>
   <div id="alertas"></div>
   <h2>Lo que vence cada mes</h2>
-  <p class="mute">Capital más interés a devolver si cada inversor retira al vencimiento, más los intereses mensuales de los planes a 6 meses que cobran mes a mes.</p>
+  <p class="mute">Como máximo: capital más ganancia a devolver si cada inversor retira al vencimiento y todos los meses llegan al tope del 5%, más lo que cobran mes a mes los planes de 6 meses.</p>
   <div class="card bars" id="venc"></div>
 </section>
 
@@ -152,7 +152,7 @@ dialog[open]{display:flex;flex-direction:column}
 <section id="v-circuito" hidden>
   <h2 style="margin-top:0">El circuito de un lote: la plata vuelve de a poco entre el día 14 y el 21</h2>
   <div class="circ">
-    <div class="paso"><b>Día 0</b>Se paga al proveedor<small>Por adelantado, con la plata de los inversores del lote</small></div>
+    <div class="paso"><b>Día 0</b>Se paga al proveedor<small>Por adelantado, con la plata de quienes financian el lote</small></div>
     <div class="paso"><b>Día 3–5</b>Entra a Full<small>Disponible para vender en Mercado Libre</small></div>
     <div class="paso"><b>Día 5–11</b>Se vende<small>~65 unidades por día; un lote de ~450 u dura ~7 días</small></div>
     <div class="paso"><b>+1 día</b>Se entrega<small>Full entrega en 24 horas como máximo</small></div>
@@ -163,11 +163,13 @@ dialog[open]{display:flex;flex-direction:column}
   <p>Comprar lotes más chicos y más seguidos (cada 3 o 4 días en vez de cada 7) deja menos plata parada, aunque cada envío a Full tiene su costo.</p>
   <div class="reglas">
     <div class="card"><h3>Inversión mínima: un lote</h3><p>El aporte mínimo de cada plan es el costo de un lote estándar: <b id="minTxt"></b>. Así cada inversor puede financiar por sí solo, como mínimo, una compra completa.</p></div>
-    <div class="card"><h3>Plan 6 meses · interés simple</h3><p>Tasa del 5% mensual sobre el capital aportado, sin capitalizar. El interés se cobra todos los meses o todo junto al final, según lo que se acuerde. A los 6 meses se devuelve el capital.</p><p class="mute">Con $1.000.000: $50.000 por mes, $300.000 en total.</p></div>
-    <div class="card"><h3>Plan 12 meses · interés compuesto</h3><p>Tasa del 5% mensual. Cada mes el interés se suma al capital y el mes siguiente genera interés sobre el total. Todo se cobra al final de los 12 meses.</p><p class="mute">Con $1.000.000: al mes 6 vale $1.340.096; al mes 12, $1.795.856.</p></div>
-    <div class="card"><h3>Tope del 5% mensual</h3><p>La tasa de cada plan es fija y es el máximo. Si Deleite vende más rápido, rota más lotes o gana más por unidad, esa ganancia extra queda para Deleite. Si vende más lento o gana menos, el inversor cobra igual su 5%.</p></div>
+    <div class="card"><h3>Cómo se reparte la ganancia: 40 / 60</h3><p>De la ganancia de cada lote, la parte que financió cada inversor se reparte <b>40% para el inversor y 60% para Deleite</b>. La parte que financia Deleite con capital propio es 100% de Deleite.</p><p class="mute">Ganancia del lote = lo que libera ML − costo de la yerba − percepciones, IIBB e IVA − otros costos del lote (Full, publicidad).</p></div>
+    <div class="card"><h3>Tope del 5% mensual, sin mínimo</h3><p>Lo que recibe cada inversor en un mes calendario tiene un <b>tope del 5% de su capital</b>; lo que lo supera queda para Deleite. <b>No hay mínimo garantizado</b>: si un mes la ganancia no alcanza, se paga lo que corresponda según el 40%, aunque sea menos del 5% o nada.</p><p class="mute">Con los márgenes de nov 2026, un lote estándar gana ~$348.000; el 40% suele llegar al tope del 5% cuando la plata rota ~1,5 veces por mes.</p></div>
+    <div class="card"><h3>Capital garantizado</h3><p>Si un lote da pérdida, el inversor no recibe ganancia por ese lote, pero <b>su capital no se toca</b>: la pérdida la absorbe Deleite.</p></div>
+    <div class="card"><h3>Plan 6 meses · no reinvierte</h3><p>La ganancia acreditada se cobra mes a mes o toda junta al final, según lo acordado. No vuelve a invertirse. A los 6 meses se devuelve el capital.</p></div>
+    <div class="card"><h3>Plan 12 meses · reinvierte (compuesto)</h3><p>La ganancia de cada mes se suma al capital: financia lotes y el tope del mes siguiente se calcula sobre el total. Todo se cobra al final de los 12 meses.</p><p class="mute">Con $1.000.000, si todos los meses llega al tope: $1.795.856 al mes 12. Es el máximo posible, no un monto asegurado.</p></div>
     <div class="card"><h3>Salida y renovación</h3><p>Los planes no se interrumpen antes del vencimiento. <b>Hay que avisar con 30 días de anticipación</b> qué se hace al vencer: retirar todo, renovar todo o retirar las ganancias y renovar el capital.</p><p class="mute">El valor de cada inversión crece todos los días: el interés del mes en curso se reparte en partes iguales entre sus días.</p></div>
-    <div class="card"><h3>Lotes y facturas</h3><p>Un lote es una compra de yerba que se paga junta, entra junta a Full y la financian las mismas personas. Lleva el número de factura del proveedor; una factura puede cubrir varios lotes. Se registran todos, también los que paga Deleite con capital propio. La mercadería es de Deleite: el inversor presta plata a tasa fija.</p><p class="mute">Referencias de nov 2026: costo $8.631/u, ML libera ~$9.958/u, ganancia ~$765/u después de percepciones, IIBB e IVA.</p></div>
+    <div class="card"><h3>Lotes y facturas</h3><p>Un lote es una compra de yerba que se paga junta, entra junta a Full y la financian las mismas personas. Lleva el número de factura del proveedor; una factura puede cubrir varios lotes. Se registran todos, también los que paga Deleite con capital propio. La mercadería es de Deleite: el inversor participa de la ganancia de los lotes que financia.</p><p class="mute">Referencias de nov 2026: costo $8.631/u, ML libera ~$9.958/u, ganancia ~$765/u después de percepciones, IIBB e IVA.</p></div>
   </div>
 </section>
 
@@ -200,18 +202,30 @@ const cfg=()=>({u:+(S.config.general?.u)||455,c:+(S.config.general?.c)||8631});
 const minimo=()=>cfg().u*cfg().c;
 
 /* ---------- cálculos ---------- */
+const PART=0.4; // parte del inversor en la ganancia de su porción del lote
+const mesesPlan=p=>{const v=addM(p.inicio,+p.tipo),o=[];let m=p.inicio.slice(0,7)+'-01';while(m.slice(0,7)<=v.slice(0,7)){o.push(m.slice(0,7));m=addM(m,1)}return o};
+const fracMes=(p,m)=>{const ini=m+'-01',fin=addM(ini,1),v=addM(p.inicio,+p.tipo),a=p.inicio>ini?p.inicio:ini,b=v<fin?v:fin;return Math.max(0,dias(a,b))/dias(ini,fin)};
+const nomMes=m=>MES[+m.slice(5)-1]+' '+m.slice(2,4);
+let REP=null;
+function reparto(){if(REP)return REP;const cands={},porPlan={},porLote={};
+  for(const l of Object.values(S.lotes)){const c=lc(l);if(c.estado!=='cobrado')continue;
+    for(const a of l.aportes||[]){const p=S.planes[a.plan];if(!p)continue;const v=addM(p.inicio,+p.tipo);let f=l.cobro>v?v:l.cobro;if(f<p.inicio)f=p.inicio;
+      (cands[p.id]=cands[p.id]||[]).push({lot:l.id,m:f.slice(0,7),v:PART*a.monto/c.costoT*Math.max(c.G,0)})}}
+  for(const p of Object.values(S.planes)){const cs=cands[p.id]||[],out={};let acum=0;
+    for(const m of mesesPlan(p)){const base=+p.capital+(p.tipo==='12'?acum:0),cap=p.tasa/100*base*fracMes(p,m),lst=cs.filter(x=>x.m===m),cand=lst.reduce((a,x)=>a+x.v,0),cred=Math.min(cand,cap),k=cand?cred/cand:0;
+      for(const x of lst){const pl=porLote[x.lot]=porLote[x.lot]||{};pl[p.id]=(pl[p.id]||0)+x.v*k}
+      out[m]={base,cap,cand,cred};acum+=cred}
+    porPlan[p.id]={meses:out,total:acum}}
+  return REP={porPlan,porLote}}
 function pc(p,d=hoy(),sinLote=null){
-  const T=+p.tipo,r=p.tasa/100,C=+p.capital,ven=addM(p.inicio,T),comp=p.tipo==='12';
-  const dd=d<p.inicio?p.inicio:d>ven?ven:d,m=mf(p.inicio,dd),k=Math.floor(m);
-  const val=comp?C*Math.pow(1+r,k)*(1+r*(m-k)):C*(1+r*m);
-  const fin=comp?C*Math.pow(1+r,T):C*(1+r*T);
+  const T=+p.tipo,r=p.tasa/100,C=+p.capital,ven=addM(p.inicio,T),comp=p.tipo==='12',R=reparto().porPlan[p.id]||{meses:{},total:0};
   const pg=Object.values(S.pagos).filter(x=>x.plan===p.id).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const pi=pg.filter(x=>x.concepto==='interes').reduce((a,x)=>a+x.monto,0),pk=pg.filter(x=>x.concepto==='capital').reduce((a,x)=>a+x.monto,0);
-  const activo=p.estado!=='cerrado';
-  const diario=activo&&d>=p.inicio&&d<ven?(comp?C*Math.pow(1+r,k)*r:C*r)/dias(addM(p.inicio,k),addM(p.inicio,k+1)):0;
+  const activo=p.estado!=='cerrado',val=C+R.total,mAct=d.slice(0,7);
+  let acum=0;for(const m of mesesPlan(p)){const x=R.meses[m];acum+=m<mAct?x.cred:Math.max(x.cred,r*(C+(comp?acum:0))*fracMes(p,m))}
   const enLotes=Object.values(S.lotes).filter(l=>l.id!==sinLote&&lc(l).estado!=='cobrado').reduce((a,l)=>a+(l.aportes||[]).filter(x=>x.plan===p.id).reduce((s,x)=>s+x.monto,0),0);
-  const base=(comp?val:C)-pk;
-  return{T,r,C,ven,comp,val,int:val-C,fin,pi,pk,saldo:activo?val-pi-pk:0,diario,activo,aviso:addD(ven,-30),prog:Math.min(1,Math.max(0,dias(p.inicio,dd)/dias(p.inicio,ven))),enLotes,disp:base-enLotes,pg};
+  const dd=d<p.inicio?p.inicio:d>ven?ven:d;
+  return{T,r,C,ven,comp,val,int:R.total,fin:C+acum,pi,pk,saldo:activo?val-pi-pk:0,activo,aviso:addD(ven,-30),prog:Math.min(1,Math.max(0,dias(p.inicio,dd)/dias(p.inicio,ven))),enLotes,disp:(comp?val-pi:C)-pk-enLotes,pg,R,mes:R.meses[mAct]||{cap:0,cred:0,cand:0}};
 }
 function lc(l){
   const u=+l.unidades,costoT=u*l.costo,h=hoy();
@@ -220,10 +234,12 @@ function lc(l){
   const estado=cobrado?'cobrado':h<full?'pagado':h<agot?'vendiendo':'cobrando';
   const fin=(l.aportes||[]).reduce((a,x)=>a+x.monto,0)+(+l.propio||0);
   const dLote=Math.max(dias(l.pago,cobro),0);
-  const interes=(l.aportes||[]).reduce((a,x)=>{const p=S.planes[x.plan];return a+(p?x.monto*p.tasa/100*dLote/30:0)},0);
-  const gan=(l.neto||u*COBRO_U)-costoT-(l.vendidas||u)*IMP_U-interes;
+  const G=(l.neto||u*COBRO_U)-costoT-(l.vendidas||u)*IMP_U-(+l.otros||0);
+  const pl=cobrado?(REP?.porLote[l.id]||{}):null;
+  const invEst=(l.aportes||[]).reduce((a,x)=>a+PART*x.monto/costoT*Math.max(G,0),0);
+  const aInv=pl?Object.values(pl).reduce((a,x)=>a+x,0):invEst;
   const tipo=!(l.aportes||[]).length?'Propio':+l.propio?'Mixto':'Inversores';
-  return{u,costoT,full,agot,cobro,estado,fin,interes,gan,real:l.neto>0,dLote,tipo};
+  return{u,costoT,full,agot,cobro,estado,fin,G,aInv,aDel:G-aInv,real:cobrado,dLote,tipo,pl};
 }
 const EST={pagado:'Pagado al proveedor',vendiendo:'En Full, vendiendo',cobrando:'Esperando cobro de ML',cobrado:'Cobrado'};
 const mismaFac=l=>Object.values(S.lotes).filter(x=>x.factura&&x.factura===l.factura);
@@ -237,13 +253,13 @@ function vista(){const h=(location.hash||'#resumen').slice(1),v=VISTAS.includes(
   $$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 addEventListener('hashchange',()=>{vista();scrollTo(0,0)});
 
-function render(){resumen();inversores();lotes();$('#minTxt').textContent=`${cfg().u} unidades × ${fmt(cfg().c)} = ${fmt(minimo())}`;vista();if(sheetCtx?.refresh)sheetCtx.refresh()}
+function render(){REP=null;reparto();resumen();inversores();lotes();$('#minTxt').textContent=`${cfg().u} unidades × ${fmt(cfg().c)} = ${fmt(minimo())}`;vista();if(sheetCtx?.refresh)sheetCtx.refresh()}
 
 /* ---------- resumen ---------- */
 function resumen(){
   const ps=Object.values(S.planes).filter(p=>p.estado!=='cerrado').map(p=>({p,c:pc(p)}));
   const ab=Object.values(S.lotes).map(lc).filter(c=>c.estado!=='cobrado');
-  $('#kres').innerHTML=[[fmt(ps.reduce((a,x)=>a+x.c.C,0)),'Capital aportado vigente','cla'],[fmt(ps.reduce((a,x)=>a+x.c.saldo,0)),'Valor hoy: lo que debe Deleite','cla'],[fmt(ps.reduce((a,x)=>a+x.c.diario,0)),'Interés que se genera por día',''],[fmt(ab.reduce((a,c)=>a+c.costoT,0)),`En ${ab.length} lote${ab.length===1?'':'s'} en curso`,'teal']].map(([b,t,c])=>`<div class="kpi"><b class="${c}">${b}</b><span>${t}</span></div>`).join('');
+  $('#kres').innerHTML=[[fmt(ps.reduce((a,x)=>a+x.c.C,0)),'Capital aportado vigente','cla'],[fmt(ps.reduce((a,x)=>a+x.c.saldo,0)),'Valor hoy: lo que debe Deleite','cla'],[fmt(ps.reduce((a,x)=>a+x.c.mes.cred,0)),`Ganancia acreditada este mes (tope ${fmt(ps.reduce((a,x)=>a+x.c.mes.cap,0))})`,''],[fmt(ab.reduce((a,c)=>a+c.costoT,0)),`En ${ab.length} lote${ab.length===1?'':'s'} en curso`,'teal']].map(([b,t,c])=>`<div class="kpi"><b class="${c}">${b}</b><span>${t}</span></div>`).join('');
   const al=[];
   for(const{p,c}of ps){const nd=dias(hoy(),c.ven),n=esc(S.inversores[p.inv]?.nombre);
     if(nd<=0)al.push(`<div class="alert">Venció el plan de <b>${n}</b> el ${fd(c.ven)}: ${fmt(c.saldo)} a devolver o renovar.</div>`);
@@ -253,7 +269,7 @@ function resumen(){
   $('#alertas').innerHTML=al.join('')||(ps.length?'':'<div class="card"><p style="margin:0">Todavía no hay planes. Empezá cargando un inversor en <a href="#inversores">Inversores</a>.</p></div>');
   const meses=[...Array(13)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);return{k:iso(d).slice(0,7),l:MES[d.getMonth()]+' '+String(d.getFullYear()).slice(2),v:0}});
   for(const{p,c}of ps){
-    if(p.tipo==='6'&&p.cobro==='mensual'){for(let k=1;k<=6;k++){const f=addM(p.inicio,k),m=meses.find(x=>x.k===f.slice(0,7));if(m&&f>=hoy())m.v+=c.C*c.r}const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.C-c.pk}
+    if(p.tipo==='6'&&p.cobro==='mensual'){for(const k of mesesPlan(p)){const m=meses.find(x=>x.k===k);if(m)m.v+=Math.max(c.R.meses[k].cred,c.R.meses[k].cap)}const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.C-c.pk}
     else{const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.fin-c.pi-c.pk}}
   const mx=Math.max(...meses.map(m=>m.v),1);
   $('#venc').innerHTML=meses.map(m=>`<div class="b"><span>${m.l}</span><span><i style="width:${(m.v/mx*100).toFixed(1)}%"></i></span><span>${m.v?fmt(m.v):'—'}</span></div>`).join('');
@@ -274,20 +290,17 @@ function inversores(){
   <div class="row" style="justify-content:flex-end"><button class="del" data-act="borrarInv">Borrar inversor</button></div>`;
 }
 function fichaPlan(p){
-  const c=pc(p),h=hoy(),lot=Object.values(S.lotes).filter(l=>(l.aportes||[]).some(x=>x.plan===p.id)).sort((a,b)=>b.pago.localeCompare(a.pago));
-  let rows='',ya=false;
-  for(let k=1;k<=c.T;k++){const f=addM(p.inicio,k),im=c.comp?c.C*Math.pow(1+c.r,k-1)*c.r:c.C*c.r,sal=c.comp?c.C*Math.pow(1+c.r,k):c.C*(1+c.r*k);
-    const esHoy=!ya&&f>h;if(esHoy)ya=true;
-    rows+=`<tr class="${esHoy&&c.activo?'hoy':''}"><td>Mes ${k}</td><td>${fd(f)}</td><td class="n">${fmt(im)}</td><td class="n">${fmt(sal)}</td></tr>`}
-  return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${c.comp?'12 meses · interés compuesto':'6 meses · interés simple'+(p.cobro==='mensual'?' · cobra mes a mes':'')}</h3>
+  const c=pc(p),h=hoy(),mA=h.slice(0,7),lot=Object.values(S.lotes).filter(l=>(l.aportes||[]).some(x=>x.plan===p.id)).sort((a,b)=>b.pago.localeCompare(a.pago));
+  const rows=mesesPlan(p).filter(m=>c.R.meses[m].cap>0||c.R.meses[m].cand>0).map(m=>{const x=c.R.meses[m],fut=m>mA;return`<tr class="${m===mA&&c.activo?'hoy':''}"><td>${nomMes(m)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fut?'—':fmt(x.cand)}</td><td class="n">${fut?'—':fmt(x.cred)}</td></tr>`}).join('');
+  return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${c.comp?'12 meses · reinvierte':'6 meses · no reinvierte'+(p.cobro==='mensual'?' · cobra mes a mes':'')}</h3>
   <span class="tag ${c.activo?'teal':''}">${c.activo?(h>=c.ven?'Vencido':'Vigente'):'Cerrado'}</span></div>
-  <p class="mute" style="margin:6px 0 0">Aporte ${fmt(c.C)} el ${fd(p.inicio)} · ${esc(p.tasa)}% mensual · vence ${fd(c.ven)} · avisar antes del ${fd(c.aviso)}</p>
+  <p class="mute" style="margin:6px 0 0">Aporte ${fmt(c.C)} el ${fd(p.inicio)} · ${Math.round(PART*100)}% de la ganancia, tope ${esc(p.tasa)}% mensual · vence ${fd(c.ven)} · avisar antes del ${fd(c.aviso)}</p>
   <div class="prog" aria-label="Avance del plan"><i style="width:${(c.prog*100).toFixed(1)}%"></i></div>
-  <div class="kpis" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))"><div class="kpi"><b class="cla">${fmt(c.activo?c.val:0)}</b><span>Valor hoy</span></div><div class="kpi"><b>${fmt(c.int)}</b><span>Interés generado</span></div><div class="kpi"><b>${fmt(c.diario)}</b><span>Genera por día</span></div><div class="kpi"><b class="teal">${fmt(c.fin)}</b><span>Al vencimiento</span></div></div>
+  <div class="kpis" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))"><div class="kpi"><b class="cla">${fmt(c.activo?c.val:0)}</b><span>Valor hoy</span></div><div class="kpi"><b>${fmt(c.int)}</b><span>Ganancia acreditada</span></div><div class="kpi"><b>${fmt(c.mes.cred)}</b><span>Este mes, de un tope de ${fmt(c.mes.cap)}</span></div><div class="kpi"><b class="teal">${fmt(c.fin)}</b><span>Máximo al vencimiento</span></div></div>
   ${c.activo&&h>=c.aviso?`<div class="alert" style="margin-top:12px"><b>¿Qué hace al vencer?</b><div class="row">${['retira','renueva','renueva_cap'].map(d=>`<button data-act="dec" data-dec="${d}" data-plan="${esc(p.id)}" class="${p.decision===d?'pri':''}">${TXT[d][0].toUpperCase()+TXT[d].slice(1)}</button>`).join('')}</div>${h>=c.ven&&p.decision?`<div class="row"><button class="pri" data-act="cerrar" data-plan="${esc(p.id)}">Cerrar plan y ejecutar</button></div>`:''}</div>`:''}
-  <details><summary>Cronograma mes a mes</summary><div class="scroll"><table class="stack"><thead><tr><th>Mes</th><th>Fecha</th><th class="n">Interés del mes</th><th class="n">Valor</th></tr></thead><tbody>${rows}</tbody></table></div></details>
-  <details><summary>Lotes que financió (${lot.length})</summary>${lot.map(l=>{const a=l.aportes.filter(x=>x.plan===p.id).reduce((s,x)=>s+x.monto,0),k=lc(l);return`<div class="prow"><span>${fc(l.pago)} · ${k.u} u${l.factura?' · fact. '+esc(l.factura):''}<br><small class="mute">${EST[k.estado]}</small></span><span style="text-align:right">${fmt(a)}<br><small class="mute">${(a/k.costoT*100).toFixed(0)}% del lote</small></span></div>`}).join('')||'<p class="mute">Ninguno todavía.</p>'}</details>
-  <details><summary>Pagos al inversor (${c.pg.length})</summary>${c.pg.map(x=>`<div class="prow"><span>${fd(x.fecha)} · ${x.concepto==='interes'?'Interés':'Capital'}</span><span style="text-align:right">${fmt(x.monto)} <button class="lnk" data-act="borrarPago" data-id="${esc(x.id)}">Borrar</button></span></div>`).join('')}<div class="row" style="margin-top:10px"><button data-act="nuevoPago" data-plan="${esc(p.id)}">Registrar pago</button><button class="del" data-act="borrarPlan" data-plan="${esc(p.id)}">Borrar plan</button></div></details></div>`;
+  <details><summary>Mes a mes</summary><div class="scroll"><table class="stack"><thead><tr><th>Mes</th><th class="n">Tope 5%</th><th class="n">40% de sus lotes</th><th class="n">Acreditado</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mute">Se acredita el 40% de la ganancia de su parte en los lotes cobrados ese mes, hasta el tope. Si un mes no hay ganancia, no se acredita nada; el capital no se toca.</p></details>
+  <details><summary>Lotes que financió (${lot.length})</summary>${lot.map(l=>{const a=l.aportes.filter(x=>x.plan===p.id).reduce((s,x)=>s+x.monto,0),k=lc(l),le=k.pl?(k.pl[p.id]||0):PART*a/k.costoT*Math.max(k.G,0);return`<div class="prow"><span>${fc(l.pago)} · ${k.u} u${l.factura?' · fact. '+esc(l.factura):''}<br><small class="mute">${EST[k.estado]} · puso ${fmt(a)}</small></span><span style="text-align:right">${k.real?'':'≈ '}${fmt(le)}<br><small class="mute">${k.real?'acreditado':'estimado, sin tope'}</small></span></div>`}).join('')||'<p class="mute">Ninguno todavía.</p>'}</details>
+  <details><summary>Pagos al inversor (${c.pg.length})</summary>${c.pg.map(x=>`<div class="prow"><span>${fd(x.fecha)} · ${x.concepto==='interes'?'Ganancia':'Capital'}</span><span style="text-align:right">${fmt(x.monto)} <button class="lnk" data-act="borrarPago" data-id="${esc(x.id)}">Borrar</button></span></div>`).join('')}<div class="row" style="margin-top:10px"><button data-act="nuevoPago" data-plan="${esc(p.id)}">Registrar pago</button><button class="del" data-act="borrarPlan" data-plan="${esc(p.id)}">Borrar plan</button></div></details></div>`;
 }
 
 /* ---------- lotes ---------- */
@@ -295,7 +308,7 @@ function sugerido(){const ab=Object.values(S.lotes).map(l=>lc(l)).filter(c=>c.es
 function lotes(){
   const ls=Object.values(S.lotes).sort((a,b)=>b.pago.localeCompare(a.pago)).map(l=>({l,c:lc(l)}));
   const ab=ls.filter(x=>x.c.estado!=='cobrado'),co=ls.filter(x=>x.c.estado==='cobrado');
-  $('#klot').innerHTML=[[ab.length,'Lotes en curso'],[fmt(ab.reduce((a,x)=>a+x.c.costoT,0)),'Plata en lotes en curso'],[co.length?fmt(co.reduce((a,x)=>a+x.c.gan,0)):'—','Ganancia neta de cobrados'],[co.length?Math.round(co.reduce((a,x)=>a+x.c.dLote,0)/co.length)+' días':'—','Vuelta real promedio']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+  $('#klot').innerHTML=[[ab.length,'Lotes en curso'],[fmt(ab.reduce((a,x)=>a+x.c.costoT,0)),'Plata en lotes en curso'],[co.length?fmt(co.reduce((a,x)=>a+x.c.aDel,0)):'—','Ganancia para Deleite (cobrados)'],[co.length?Math.round(co.reduce((a,x)=>a+x.c.dLote,0)/co.length)+' días':'—','Vuelta real promedio']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
   const sg=sugerido();
   $('#sugLote').innerHTML=sg?`<div class="alert ok">Próximo lote: pagarlo alrededor del <b>${fd(sg)}</b>, para que llegue antes de que se agote el último.</div>`:'';
   $$('#filtro button').forEach(b=>b.classList.toggle('on',b.dataset.f===filtro));
@@ -307,7 +320,7 @@ function lotes(){
     <div class="t1"><span><b>${c.u} u · ${esc(l.producto||'')}</b><br><span class="mute">${l.factura?'Factura '+esc(l.factura):'Sin factura'}</span></span><span class="tag ${c.tipo==='Propio'?'':'teal'}">${c.tipo}</span></div>
     <div class="big">${fmt(c.costoT)}</div><span class="mute">${EST[c.estado]}</span>
     <ol class="tl">${pasos.map((x,i)=>`<li class="${x[2]?'ok':''} ${i===now?'now':''}"><i></i>${x[0]}<span>${x[2]?'':'≈'}${fc(x[1])}</span></li>`).join('')}</ol>
-    <div class="t3"><span>Ganancia neta ${c.real?'':'estimada'}</span><b>${fmt(c.gan)}</b></div></article>`}).join('')||`<div class="card"><p class="mute" style="margin:0">${ls.length?'No hay lotes en este filtro.':'Todavía no hay lotes. Tocá “+ Nuevo lote”.'}</p></div>`;
+    <div class="t3"><span>Ganancia ${c.real?'':'≈ '}${fmt(c.G)}</span><span>${(l.aportes||[]).length?`Inversores ${c.real?'':'≈ '}<b>${fmt(c.aInv)}</b>`:'100% Deleite'}</span></div></article>`}).join('')||`<div class="card"><p class="mute" style="margin:0">${ls.length?'No hay lotes en este filtro.':'Todavía no hay lotes. Tocá “+ Nuevo lote”.'}</p></div>`;
   const fac={};for(const{l,c}of ls){const k=l.factura||'Sin factura';const f=fac[k]=fac[k]||{n:0,u:0,t:0,p:0,i:0};f.n++;f.u+=c.u;f.t+=c.costoT;f.p+=+l.propio||0;f.i+=(l.aportes||[]).reduce((s,x)=>s+x.monto,0)}
   $('#dFac').hidden=!ls.length;
   $('#tFac').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Factura</th><th class="n">Lotes</th><th class="n">Unidades</th><th class="n">Total</th><th class="n">De inversores</th><th class="n">De Deleite</th></tr></thead><tbody>${Object.entries(fac).map(([k,f])=>`<tr><td>${esc(k)}</td><td class="n">${f.n}</td><td class="n">${f.u}</td><td class="n">${fmt(f.t)}</td><td class="n">${fmt(f.i)}</td><td class="n">${fmt(f.p)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -326,15 +339,15 @@ const msg=t=>{const m=$('#shMsg');if(m)m.textContent=t};
 function hojaInv(){abrir('Nuevo inversor',`<div class="f"><label for="nNom">Nombre</label><input id="nNom" autocomplete="off"></div><div class="f"><label for="nCon">Contacto (opcional)</label><input id="nCon" autocomplete="off"></div><p class="msg" id="shMsg"></p>`,`<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarInv">Agregar</button>`,{mount:()=>$('#nNom').focus()})}
 function hojaPlan(){const mn=minimo();
   abrir('Nuevo plan · '+(S.inversores[selInv]?.nombre||''),`
-  <div class="chips" role="radiogroup" aria-label="Tipo de plan"><button data-act="tipo" data-t="12" class="on">12 meses · compuesto</button><button data-act="tipo" data-t="6">6 meses · simple</button></div>
+  <div class="chips" role="radiogroup" aria-label="Tipo de plan"><button data-act="tipo" data-t="12" class="on">12 meses · reinvierte</button><button data-act="tipo" data-t="6">6 meses · no reinvierte</button></div>
   <div class="f"><label for="pCap">Capital ($)</label><input id="pCap" type="number" inputmode="decimal" min="0" step="any" value="${mn}"><p class="mute" style="margin:4px 0 0">Mínimo: un lote estándar, ${fmt(mn)}</p></div>
-  <div class="f2"><div class="f"><label for="pIni">Fecha del aporte</label><input id="pIni" type="date" value="${hoy()}"></div><div class="f"><label for="pTasa">Tasa mensual (%)</label><input id="pTasa" type="number" inputmode="decimal" step="any" value="5"></div></div>
+  <div class="f2"><div class="f"><label for="pIni">Fecha del aporte</label><input id="pIni" type="date" value="${hoy()}"></div><div class="f"><label for="pTasa">Tope mensual (%)</label><input id="pTasa" type="number" inputmode="decimal" step="any" value="5"></div></div>
   <div class="f" id="pCobroW" hidden><label for="pCobro">Cobro del interés</label><select id="pCobro"><option value="final">Todo al final</option><option value="mensual">Mes a mes</option></select></div>
   <div class="card" style="background:var(--bg);box-shadow:none" id="pPrev"></div><p class="msg" id="shMsg"></p>`,
   `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarPlan">Agregar plan</button>`,{tipo:'12',mount:prevPlan})}
 function prevPlan(){const C=+$('#pCap')?.value||0,r=(+$('#pTasa').value||0)/100,t=sheetCtx.tipo,fin=t==='12'?C*Math.pow(1+r,12):C*(1+r*6);
-  $('#pCobroW').hidden=t!=='6';$('#pPrev').innerHTML=`<p style="margin:0">Al vencimiento (${fd(addM($('#pIni').value||hoy(),+t))}): <b>${fmt(fin)}</b> · ganancia ${fmt(fin-C)}</p>`}
-function hojaPago(planId){abrir('Registrar pago al inversor',`<div class="chips" role="radiogroup"><button data-act="concepto" data-c="interes" class="on">Interés</button><button data-act="concepto" data-c="capital">Capital</button></div>
+  $('#pCobroW').hidden=t!=='6';$('#pPrev').innerHTML=`<p style="margin:0">Como máximo al vencimiento (${fd(addM($('#pIni').value||hoy(),+t))}): <b>${fmt(fin)}</b> · ganancia ${fmt(fin-C)}</p><p class="mute" style="margin:4px 0 0">Si todos los meses el 40% de la ganancia llega al tope. Puede ser menos; el capital está garantizado.</p>`}
+function hojaPago(planId){abrir('Registrar pago al inversor',`<div class="chips" role="radiogroup"><button data-act="concepto" data-c="interes" class="on">Ganancia</button><button data-act="concepto" data-c="capital">Capital</button></div>
   <div class="f2"><div class="f"><label for="gM">Monto ($)</label><input id="gM" type="number" inputmode="decimal" step="any"></div><div class="f"><label for="gF">Fecha</label><input id="gF" type="date" value="${hoy()}"></div></div><p class="msg" id="shMsg"></p>`,
   `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarPago">Registrar</button>`,{plan:planId,concepto:'interes',mount:()=>$('#gM').focus()})}
 function hojaCfg(){abrir('Lote estándar',`<p class="mute">Define el aporte mínimo de cada plan y el tamaño que se propone al cargar un lote nuevo.</p><div class="f2"><div class="f"><label for="cU">Unidades por lote</label><input id="cU" type="number" inputmode="numeric" value="${cfg().u}"></div><div class="f"><label for="cC">Costo por unidad con IVA ($)</label><input id="cC" type="number" inputmode="decimal" step="any" value="${cfg().c}"></div></div><p>Inversión mínima: <b id="cMin">${fmt(minimo())}</b></p>`,
@@ -364,18 +377,18 @@ function hojaDetalle(id){const l=S.lotes[id];if(!l)return;const c=lc(l),h=hoy();
   const paso=(k,t,real,fecha,extra='')=>`<li class="${real?'ok':''}"><i></i><div><b>${t}</b> <span class="mute">${real?fd(fecha):'≈ '+fd(fecha)+' (estimado)'}</span>${real?'':`<div class="row" style="margin-top:6px"><input type="date" id="d-${k}" value="${h}" style="width:auto;flex:1" aria-label="Fecha: ${t}">${extra}<button data-act="paso" data-k="${k}">Registrar</button></div>`}</div></li>`;
   abrir(`Lote del ${fd(l.pago)} · ${c.u} u`,`
   <div class="row" style="justify-content:space-between"><span class="tag ${c.tipo==='Propio'?'':'teal'}">${c.tipo}</span><span class="mute">${l.factura?'Factura '+esc(l.factura):'Sin factura'}${l.proveedor?' · '+esc(l.proveedor):''}</span></div>
-  <div class="kpis" style="margin:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>${fmt(c.costoT)}</b><span>Costo</span></div><div class="kpi"><b class="${c.gan>=0?'teal':'cla'}">${fmt(c.gan)}</b><span>Ganancia ${c.real?'neta':'estimada'}</span></div><div class="kpi"><b>${c.dLote} d</b><span>Vuelta${l.cobro?'':' est.'}</span></div></div>
+  <div class="kpis" style="margin:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>${fmt(c.costoT)}</b><span>Costo</span></div><div class="kpi"><b class="${c.G>=0?'teal':'cla'}">${fmt(c.G)}</b><span>Ganancia ${c.real?'del lote':'estimada'}</span></div><div class="kpi"><b>${c.dLote} d</b><span>Vuelta${l.cobro?'':' est.'}</span></div></div>
   <h3>Recorrido</h3><ol class="vt">
    <li class="ok"><i></i><div><b>Pago al proveedor</b> <span class="mute">${fd(l.pago)}</span></div></li>
    ${paso('full','Entró a Full',!!l.full,c.full)}${paso('agotado','Se agotó',!!l.agotado,c.agot)}
-   ${c.real?`<li class="ok"><i></i><div><b>Cobrado de ML</b> <span class="mute">${fd(l.cobro)} · ${fmt(l.neto)} por ${l.vendidas||c.u} u</span></div></li>`:`<li><i></i><div><b>Cobro de ML</b> <span class="mute">≈ ${fd(c.cobro)} (estimado)</span><div class="f2" style="margin-top:6px"><div><label for="d-cob">Fecha de la última liberación</label><input type="date" id="d-cob" value="${h}"></div><div><label for="d-neto">Total cobrado de ML ($)</label><input type="number" inputmode="decimal" step="any" id="d-neto" placeholder="${Math.round(c.u*COBRO_U)}"></div><div><label for="d-ven">Unidades vendidas</label><input type="number" inputmode="numeric" id="d-ven" value="${c.u}"></div><div style="align-self:end"><button data-act="cobro" style="width:100%">Registrar cobro</button></div></div></div></li>`}
+   ${c.real?`<li class="ok"><i></i><div><b>Cobrado de ML</b> <span class="mute">${fd(l.cobro)} · ${fmt(l.neto)} por ${l.vendidas||c.u} u</span></div></li>`:`<li><i></i><div><b>Cobro de ML</b> <span class="mute">≈ ${fd(c.cobro)} (estimado)</span><div class="f2" style="margin-top:6px"><div><label for="d-cob">Fecha de la última liberación</label><input type="date" id="d-cob" value="${h}"></div><div><label for="d-neto">Total cobrado de ML ($)</label><input type="number" inputmode="decimal" step="any" id="d-neto" placeholder="${Math.round(c.u*COBRO_U)}"></div><div><label for="d-ven">Unidades vendidas</label><input type="number" inputmode="numeric" id="d-ven" value="${c.u}"></div><div><label for="d-otros">Otros costos del lote ($)</label><input type="number" inputmode="decimal" step="any" id="d-otros" placeholder="Full, publicidad"></div><div style="align-self:end;grid-column:1/-1"><button data-act="cobro" style="width:100%">Registrar cobro</button></div></div></div></li>`}
   </ol>
-  <h3>Quién lo financió</h3>
-  ${(l.aportes||[]).map(a=>{const p=S.planes[a.plan];return`<div class="prow"><span>${p?esc(nomPlan(p)):'Plan borrado'}<br><small class="mute">Interés del período ${p?fmt(a.monto*p.tasa/100*c.dLote/30):'—'}</small></span><span style="text-align:right">${fmt(a.monto)}<br><small class="mute">${(a.monto/c.costoT*100).toFixed(0)}%</small></span></div>`}).join('')}
-  ${+l.propio?`<div class="prow"><span>Deleite · capital propio</span><span style="text-align:right">${fmt(l.propio)}<br><small class="mute">${(l.propio/c.costoT*100).toFixed(0)}%</small></span></div>`:''}
+  <h3>Quién lo financió y cuánto le toca</h3>
+  ${(l.aportes||[]).map(a=>{const p=S.planes[a.plan],le=c.pl?(c.pl[a.plan]||0):PART*a.monto/c.costoT*Math.max(c.G,0);return`<div class="prow"><span>${p?esc(nomPlan(p)):'Plan borrado'} · puso ${fmt(a.monto)}<br><small class="mute">${(a.monto/c.costoT*100).toFixed(0)}% del lote · ${c.real?'acreditado':'40% de su parte, estimado sin tope'}</small></span><span style="text-align:right"><b>${c.real?'':'≈ '}${fmt(le)}</b></span></div>`}).join('')}
+  <div class="prow"><span>Deleite${+l.propio?' · puso '+fmt(l.propio):''}<br><small class="mute">60% de la parte de inversores${+l.propio?' + 100% de su parte':''}${c.real?' + lo que supera el tope':''}</small></span><span style="text-align:right"><b>${c.real?'':'≈ '}${fmt(c.aDel)}</b></span></div>
   ${Math.abs(c.fin-c.costoT)>1?`<div class="alert" style="margin-top:10px">Financiado ${fmt(c.fin)} de ${fmt(c.costoT)}: ${c.fin<c.costoT?'faltan':'sobran'} ${fmt(Math.abs(c.costoT-c.fin))}.</div>`:''}
   ${otros.length?`<p class="mute" style="margin-top:12px">La factura ${esc(l.factura)} también cubre: ${otros.map(x=>`lote del ${fd(x.pago)} (${x.unidades} u)`).join(', ')}.</p>`:''}
-  <details><summary>Cómo se calcula la ganancia</summary><p class="mute">Cobrado de ML ${fmt(l.neto||c.u*COBRO_U)} − costo ${fmt(c.costoT)} − percepciones, IIBB e IVA ${fmt((l.vendidas||c.u)*IMP_U)} − interés a inversores por ${c.dLote} días ${fmt(c.interes)}. Hasta cargar el cobro real se usan los valores de noviembre 2026.</p></details>
+  <details><summary>Cómo se calcula la ganancia</summary><p class="mute">Cobrado de ML ${fmt(l.neto||c.u*COBRO_U)} − costo ${fmt(c.costoT)} − percepciones, IIBB e IVA ${fmt((l.vendidas||c.u)*IMP_U)} − otros costos ${fmt(+l.otros||0)} = ${fmt(c.G)}. Cada inversor recibe el 40% de la parte que financió, sumado con sus otros lotes del mes y con tope del 5% mensual de su capital; el resto es de Deleite. Si el lote pierde, el inversor no recibe nada y su capital no se toca. Hasta cargar el cobro real se usan los valores de noviembre 2026.</p></details>
   <p class="msg" id="shMsg"></p>`,`<button data-act="editarLote">Editar compra y financiamiento</button>`,{detalle:id,refresh:()=>{if(S.lotes[id])hojaDetalle(id);else cerrar()}})}
 
 /* ---------- acciones ---------- */
@@ -413,23 +426,23 @@ document.addEventListener('click',async e=>{
   case'editarLote':hojaLote(ctx.detalle);break;
   case'borrarLote':if(dos(b,'bl','Tocá de nuevo para borrar')){borrar('lotes',ctx.lote);cerrar()}break;
   case'paso':{const l=S.lotes[ctx.detalle],v=$('#d-'+b.dataset.k).value;if(v)guardar('lotes',{...l,[b.dataset.k]:v});break}
-  case'cobro':{const l=S.lotes[ctx.detalle],n=+$('#d-neto').value;if(!(n>0))return msg('Cargá el total cobrado de ML.');guardar('lotes',{...l,cobro:$('#d-cob').value,neto:n,vendidas:+$('#d-ven').value||+l.unidades,full:l.full||lc(l).full,agotado:l.agotado||lc(l).agot});break}
+  case'cobro':{const l=S.lotes[ctx.detalle],n=+$('#d-neto').value;if(!(n>0))return msg('Cargá el total cobrado de ML.');guardar('lotes',{...l,cobro:$('#d-cob').value,neto:n,otros:+$('#d-otros').value||0,vendidas:+$('#d-ven').value||+l.unidades,full:l.full||lc(l).full,agotado:l.agotado||lc(l).agot});break}
   case'copiar':try{await navigator.clipboard.writeText(texto(selInv));$('#copyMsg').textContent='Copiado. Pegalo en WhatsApp o en un mail.'}catch{$('#copyMsg').textContent='No se pudo copiar desde este navegador.'}break;
   case'borrarInv':if(dos(b,'inv','Tocá de nuevo: borra sus planes y pagos')){planesDe(selInv).forEach(p=>borrarPlan(p.id));borrar('inversores',selInv);selInv=null}break;
   case'borrarPlan':if(dos(b,'p'+b.dataset.plan,'Tocá de nuevo para borrar'))borrarPlan(b.dataset.plan);break;
   case'borrarPago':if(dos(b,'g'+b.dataset.id,'¿Seguro?'))borrar('pagos',b.dataset.id);break;
   case'dec':guardar('planes',{...S.planes[b.dataset.plan],decision:b.dataset.dec});break;
-  case'cerrar':{const p=S.planes[b.dataset.plan],c=pc(p),f=c.ven,ganP=c.fin-c.C-c.pi;
+  case'cerrar':{const p=S.planes[b.dataset.plan],c=pc(p),f=c.ven,ganP=c.val-c.C-c.pi;
     if(p.decision!=='renueva'&&ganP>0.5)guardar('pagos',{id:uid(),plan:p.id,concepto:'interes',monto:Math.round(ganP),fecha:f,creado:Date.now()});
     if(p.decision==='retira'&&c.C-c.pk>0.5)guardar('pagos',{id:uid(),plan:p.id,concepto:'capital',monto:c.C-c.pk,fecha:f,creado:Date.now()});
-    if(p.decision!=='retira')guardar('planes',{id:uid(),inv:p.inv,tipo:p.tipo,capital:Math.round(p.decision==='renueva'?c.fin-c.pi:c.C),inicio:f,tasa:p.tasa,cobro:p.cobro,estado:'activo',decision:'',creado:Date.now()});
+    if(p.decision!=='retira')guardar('planes',{id:uid(),inv:p.inv,tipo:p.tipo,capital:Math.round(p.decision==='renueva'?c.val-c.pi:c.C),inicio:f,tasa:p.tasa,cobro:p.cobro,estado:'activo',decision:'',creado:Date.now()});
     guardar('planes',{...p,estado:'cerrado',cierre:f});break}
   }});
 function borrarPlan(id){Object.values(S.pagos).filter(x=>x.plan===id).forEach(x=>borrar('pagos',x.id));borrar('planes',id)}
 
 function texto(id){const i=S.inversores[id];let t=`Deleite · Estado de cuenta de ${i.nombre} al ${fd(hoy())}\n`;
-  for(const p of planesDe(id)){const c=pc(p);t+=`\n${c.comp?'Plan 12 meses, interés compuesto':'Plan 6 meses, interés simple'} al ${p.tasa}% mensual${c.activo?'':' (cerrado)'}\nAporte: ${fmt(c.C)} el ${fd(p.inicio)}\nVence: ${fd(c.ven)} (avisar qué hacés antes del ${fd(c.aviso)})\nValor hoy: ${fmt(c.activo?c.val:0)} · interés generado ${fmt(c.int)} · genera ${fmt(c.diario)} por día\nValor al vencimiento: ${fmt(c.fin)}\n`;
-    if(c.pi||c.pk)t+=`Ya cobrado: intereses ${fmt(c.pi)}, capital ${fmt(c.pk)}\n`;
+  for(const p of planesDe(id)){const c=pc(p);t+=`\n${c.comp?'Plan 12 meses, reinvierte la ganancia':'Plan 6 meses, no reinvierte'}: 40% de la ganancia, tope ${p.tasa}% mensual${c.activo?'':' (cerrado)'}\nAporte: ${fmt(c.C)} el ${fd(p.inicio)} (capital garantizado)\nVence: ${fd(c.ven)} (avisar qué hacés antes del ${fd(c.aviso)})\nValor hoy: ${fmt(c.activo?c.val:0)} · ganancia acreditada ${fmt(c.int)}\nEste mes: ${fmt(c.mes.cred)} de un tope de ${fmt(c.mes.cap)}\nMáximo al vencimiento: ${fmt(c.fin)}\n`;
+    if(c.pi||c.pk)t+=`Ya cobrado: ganancias ${fmt(c.pi)}, capital ${fmt(c.pk)}\n`;
     const lot=Object.values(S.lotes).filter(l=>(l.aportes||[]).some(x=>x.plan===p.id));if(lot.length)t+=`Tu plata financió ${lot.length} lote${lot.length>1?'s':''} de yerba: `+lot.map(l=>`${fd(l.pago)} (${EST[lc(l).estado].toLowerCase()})`).join(', ')+'\n'}
   return t}
 
@@ -445,7 +458,7 @@ render();
   const cols=Object.keys(S),ok=new Set();
   for(const col of cols)db.collection(col).onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;const m={};sn.docs.forEach(d=>{const v=d.data();m[v.id]=JSON.parse(JSON.stringify(v))});S[col]=m;ok.add(col);
     if(ok.size===cols.length){clearTimeout(t);$('#estado').textContent='Registro privado: solo vos lo ves. Para compartir, copiá el estado de cuenta de cada inversor.'}
-    if(!(sheetCtx&&document.activeElement&&document.activeElement.closest('#shB')))render();else{resumen();inversores();lotes()}},err=>{clearTimeout(t);$('#estado').textContent='Error leyendo el registro: '+err.message});
+    if(!(sheetCtx&&document.activeElement&&document.activeElement.closest('#shB')))render();else{REP=null;reparto();resumen();inversores();lotes()}},err=>{clearTimeout(t);$('#estado').textContent='Error leyendo el registro: '+err.message});
 })();
 }
 </script>
