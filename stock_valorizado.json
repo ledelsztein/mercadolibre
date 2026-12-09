@@ -12382,5 +12382,32 @@
     "stock": 32,
     "precio": 12600,
     "importe": 403200
+  },
+  {
+    "fecha": "2026-12-09",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "stock": 49,
+    "precio": 32750,
+    "importe": 1604750
+  },
+  {
+    "fecha": "2026-12-09",
+    "item_id": "MLA2090592695",
+    "sku": "50038",
+    "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
+    "stock": 14,
+    "precio": 107011.0,
+    "importe": 1498154.0
+  },
+  {
+    "fecha": "2026-12-09",
+    "item_id": "MLA3283469316",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "stock": 5,
+    "precio": 12600,
+    "importe": 63000
   }
 ]
