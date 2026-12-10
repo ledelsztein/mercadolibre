@@ -43262,5 +43262,70 @@
     "costo_s": 0.0,
     "pasante_c": 0.0,
     "pasante_s": 0.0
+  },
+  "2000020088916950": {
+    "order_id": 2000020088916950,
+    "pack_id": 2000016539697281,
+    "fecha": "2026-12-09",
+    "shipment_id": 48775012943,
+    "tipo_envio": "Full",
+    "ingreso_c": 0.0,
+    "ingreso_s": 0.0,
+    "costo_c": 0.0,
+    "costo_s": 0.0,
+    "pasante_c": 0.0,
+    "pasante_s": 0.0
+  },
+  "2000020088971740": {
+    "order_id": 2000020088971740,
+    "pack_id": 2000016539732317,
+    "fecha": "2026-12-09",
+    "shipment_id": 48775411414,
+    "tipo_envio": "Full",
+    "ingreso_c": 0.0,
+    "ingreso_s": 0.0,
+    "costo_c": 0.0,
+    "costo_s": 0.0,
+    "pasante_c": 0.0,
+    "pasante_s": 0.0
+  },
+  "2000020092445032": {
+    "order_id": 2000020092445032,
+    "pack_id": 2000016542848101,
+    "fecha": "2026-12-09",
+    "shipment_id": 48777092440,
+    "tipo_envio": "Full",
+    "ingreso_c": 0.0,
+    "ingreso_s": 0.0,
+    "costo_c": 0.0,
+    "costo_s": 0.0,
+    "pasante_c": 0.0,
+    "pasante_s": 0.0
+  },
+  "2000020092510960": {
+    "order_id": 2000020092510960,
+    "pack_id": 2000016542908117,
+    "fecha": "2026-12-09",
+    "shipment_id": 48777122076,
+    "tipo_envio": "Full",
+    "ingreso_c": 0.0,
+    "ingreso_s": 0.0,
+    "costo_c": 0.0,
+    "costo_s": 0.0,
+    "pasante_c": 0.0,
+    "pasante_s": 0.0
+  },
+  "2000020098112464": {
+    "order_id": 2000020098112464,
+    "pack_id": 2000016547860235,
+    "fecha": "2026-12-09",
+    "shipment_id": 48779791180,
+    "tipo_envio": "Full",
+    "ingreso_c": 0.0,
+    "ingreso_s": 0.0,
+    "costo_c": 8790.0,
+    "costo_s": 7264.46,
+    "pasante_c": 0.0,
+    "pasante_s": 0.0
   }
 }
