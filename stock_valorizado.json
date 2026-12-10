@@ -12409,5 +12409,23 @@
     "stock": 5,
     "precio": 12600,
     "importe": 63000
+  },
+  {
+    "fecha": "2026-12-10",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "stock": 49,
+    "precio": 32750,
+    "importe": 1604750
+  },
+  {
+    "fecha": "2026-12-10",
+    "item_id": "MLA2090592695",
+    "sku": "50038",
+    "producto": "Iso Gold Protein 2lbs Gold Nutrition® Proteína Aislada Sabor Chocolate Gourmet Milk Chocolate",
+    "stock": 13,
+    "precio": 107011.0,
+    "importe": 1391143.0
   }
 ]
