@@ -3133,7 +3133,7 @@
     "ventas_s": 176877.69,
     "ventas_c": 214022.0,
     "impresiones": 7192,
-    "clicks": 34
+    "clicks": 36
   },
   {
     "fecha": "2026-12-11",
@@ -3144,9 +3144,9 @@
     "costo_ventas_c": 18801.66,
     "costo_pagina_s": 0.0,
     "costo_pagina_c": 0.0,
-    "ventas_s": 0.0,
-    "ventas_c": 0.0,
-    "impresiones": 1303,
-    "clicks": 6
+    "ventas_s": 204132.23,
+    "ventas_c": 247000.0,
+    "impresiones": 45666,
+    "clicks": 82
   }
 ]
