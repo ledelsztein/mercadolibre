@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inversores Deleite</title>
+<meta name="claude:search" content="Registro privado de inversiones de un negocio: inversores, planes a 6 meses con interés simple y a 12 meses con interés compuesto, lotes de mercadería con su factura y quién los financió, reparto de la ganancia 40/60 con tope mensual, y el circuito de días desde el pago al proveedor hasta el cobro. Tarjetas de lotes con línea de tiempo, hojas que se abren desde abajo para cargar datos, navegación inferior en el celular y estado de cuenta para copiar. Parecido a una app de cuentas corrientes o de seguimiento de inversiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: libro de cuentas claro, que se usa con una mano desde el celular.
+   IDEA: cada lote es una tarjeta de remito con su recorrido (pago → Full → agotado → cobro).
+   PICTURE: tarjetas de lote con línea de tiempo; barras de vencimientos; fichas de inversor.
+   COLOUR and TYPE: rosa pálido, tinta, teal (hecho / entra), claret (se debe); Libre Franklin.
+   LAYOUT: pestañas arriba en escritorio y abajo en el celular; cargar y editar siempre en hojas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#271d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#6b5e58,#b5a59d);--line:light-dark(#ebcbc1,#43342e);--teal:light-dark(#0d7680,#4fb3bc);--cla:light-dark(#990f3d,#e0597f);--hi:light-dark(#ffd3c7,#3a2a24);--sh:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:24px 0 0}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;font-weight:800;margin:0 0 4px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:28px 0 10px;font-weight:800;text-wrap:balance}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}.mute{color:var(--mute);font-size:14px}
+main{padding:20px 0 48px}
+nav.tabs{display:flex;gap:4px;margin:16px 0 0;border-bottom:2px solid var(--ink)}
+nav.tabs a{padding:10px 16px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:6px 6px 0 0;min-height:44px;display:flex;align-items:center;gap:8px}
+nav.tabs a.on{background:var(--ink);color:var(--bg)}nav.tabs svg{width:20px;height:20px;flex:none}.sm{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}.kpi b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;white-space:nowrap}.kpi span{font-size:14px;color:var(--mute)}
+.cla{color:var(--cla)}.teal{color:var(--teal)}
+.card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--sh);margin:0 0 12px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}.head h2{margin:0}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:transparent;border-radius:10px;cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg)}button.del{border-color:var(--cla);color:var(--cla)}button.lnk{border:0;padding:8px 4px;text-decoration:underline;font-weight:400}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select{min-height:48px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px;width:100%}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
+.f{margin:0 0 14px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.chips button{border-radius:99px;min-height:40px;padding:6px 14px;border-color:var(--line);font-weight:600}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;display:inline-block;font-weight:600}
+.alert{border-left:4px solid var(--cla);padding:12px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 10px;box-shadow:var(--sh)}.alert.ok{border-left-color:var(--teal)}
+.alert .row{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* lotes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.lcard{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;text-align:left}
+.lcard:hover{border-color:var(--line)}
+.lcard .t1{display:flex;justify-content:space-between;gap:8px;align-items:start}.lcard .big{font-size:24px;font-weight:800;margin:6px 0 2px;white-space:nowrap}
+.lcard .t3{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+ol.tl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+ol.tl::before{content:"";position:absolute;top:7px;left:12%;right:12%;height:2px;background:var(--line)}
+ol.tl li{text-align:center;font-size:13px;position:relative;color:var(--mute)}
+ol.tl li i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:var(--card);border:2px solid var(--mute)}
+ol.tl li.ok{color:var(--ink)}ol.tl li.ok i{background:var(--teal);border-color:var(--teal)}ol.tl li.now i{border-color:var(--cla);box-shadow:0 0 0 4px color-mix(in srgb,var(--cla) 25%,transparent)}
+ol.tl li span{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vt{list-style:none;padding:0;margin:0}.vt>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:0 0 16px;position:relative}
+.vt>li::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}.vt>li:last-child::before{display:none}
+.vt>li>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);background:var(--card);margin-top:2px}.vt>li.ok>i{background:var(--teal);border-color:var(--teal)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--teal);transition:width .2s}.meter i.over{background:var(--cla)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.hoy td{background:var(--hi);font-weight:600}
+details{margin:10px 0 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.bars .b{display:grid;grid-template-columns:5.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bars .b i{display:block;height:16px;background:var(--cla);border-radius:3px}.bars .b span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--teal)}
+/* inversores */
+.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.ilist button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:0 0 8px;background:var(--card);border:2px solid transparent;box-shadow:var(--sh);padding:12px 14px;min-height:60px}
+.ilist button.on{border-color:var(--ink)}.ilist small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.back{display:none}
+/* circuito */
+.circ{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0 18px}
+.paso{border-top:6px solid var(--teal);padding:10px 10px 0 0}.paso b{display:block;font-size:20px;font-weight:800}.paso small{color:var(--mute);font-size:14px;display:block}
+.paso:nth-child(n+5){border-top-color:var(--cla)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.rule p{margin:6px 0 0}.fig1{display:block;font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.b46{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 0}.b46 i{display:block;height:100%;background:var(--cla)}
+table.cmp td,table.cmp th{padding:12px 14px}table.cmp td:first-child{color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:10px 0 0;color:var(--mute)}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}.legend i.dash{background:repeating-linear-gradient(90deg,var(--teal) 0 5px,transparent 5px 9px)}
+.sold{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.sold .meter{grid-column:1/-1;margin:4px 0 0}
+.reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}.reglas .card{margin:0}
+/* hojas */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 32px));max-height:88vh;border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog[open]{display:flex;flex-direction:column}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}.sh-h h3{margin:0;font-size:19px}
+.sh-b{padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.sh-f{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.sh-f button.pri{flex:1;max-width:280px}
+.x{min-width:44px;border:0;font-size:24px;line-height:1;padding:0}
+.msg{color:var(--cla);font-size:14px;min-height:1.2em;margin:6px 0 0}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+@media(max-width:760px){
+  .split{grid-template-columns:1fr}.split.open .colL{display:none}.split:not(.open) .colR{display:none}.back{display:inline-flex}
+  .circ{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(max-width:700px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;border:0;border-top:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs a{flex-direction:column;gap:2px;justify-content:center;border-radius:0;padding:8px 2px;font-size:12px;min-height:60px;color:var(--mute)}
+  nav.tabs a.on{background:transparent;color:var(--ink)}nav.tabs a.on svg{stroke:var(--teal)}
+  .lg{display:none}.sm{display:inline}
+  .fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:25;border-radius:99px;padding:12px 20px;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+  dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92vh}
+  dialog::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+  .f2{grid-template-columns:1fr}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute)}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Inversores de Deleite</h1>
+  <p class="mute" id="estado">Conectando con el registro…</p>
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+    <a href="#resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Resumen</span></a>
+    <a href="#inversores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/></svg><span>Inversores</span></a>
+    <a href="#lotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Lotes</span></a>
+    <a href="#circuito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span class="lg">Cómo funciona</span><span class="sm">Reglas</span></a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="v-resumen">
+  <div class="chips" id="fRes" role="group" aria-label="Ver por inversor"></div>
+  <div class="kpis" id="kres"></div>
+  <div id="alertas"></div>
+  <h2 id="evoT">Evolución</h2>
+  <div class="card"><div class="fig"><svg id="evo" role="img" aria-label="Evolución del valor de la inversión"></svg></div>
+    <div class="legend"><span><i style="background:var(--cla)"></i>Valor real (capital + ganancia acreditada)</span><span><i class="dash"></i>Máximo posible si cada mes llega al tope</span></div></div>
+  <div id="vendido"></div>
+  <h2>Lo que vence cada mes</h2>
+  <p class="mute">Como máximo: lo que habría que devolver si se retira todo al vencimiento y cada mes llega al tope.</p>
+  <div class="card bars" id="venc"></div>
+</section>
+
+<section id="v-inversores" hidden>
+  <div class="split" id="splitInv">
+    <div class="colL">
+      <div class="head"><h2>Inversores</h2><button class="pri" data-act="nuevoInv">+ Nuevo</button></div>
+      <div class="ilist" id="lInv"></div>
+    </div>
+    <div class="colR" id="ficha"></div>
+  </div>
+</section>
+
+<section id="v-lotes" hidden>
+  <div class="head"><h2>Lotes</h2><button class="pri fab" data-act="nuevoLote">+ Nuevo lote</button></div>
+  <div class="kpis" id="klot"></div>
+  <div id="sugLote"></div>
+  <div class="chips" id="filtro" role="group" aria-label="Filtrar lotes"><button data-f="curso" class="on">En curso</button><button data-f="cobrados">Cobrados</button><button data-f="todos">Todos</button></div>
+  <div class="grid" id="gLot"></div>
+  <details class="card" id="dFac"><summary>Por factura</summary><div id="tFac"></div></details>
+  <div class="card row" style="justify-content:space-between"><div><h3>Lote estándar e inversión mínima</h3><p class="mute" id="cfgTxt" style="margin:0"></p></div><button data-act="cfg">Cambiar</button></div>
+</section>
+
+<section id="v-circuito" hidden>
+  <h2 style="margin-top:0">Cómo funciona</h2>
+  <div class="circ">
+    <div class="paso"><b>Día 0</b>Pago al proveedor</div>
+    <div class="paso"><b>Día 3–5</b>Entra a Full</div>
+    <div class="paso"><b>Día 5–11</b>Se vende</div>
+    <div class="paso"><b>+1</b>Se entrega</div>
+    <div class="paso"><b>+8</b>ML paga</div>
+    <div class="paso"><b>Día 14–21</b>Vuelve la plata</div>
+  </div>
+  <p class="mute">Un lote por semana · unos 3 lotes en circulación a la vez · la plata de cada inversor pasa de un lote al siguiente.</p>
+  <div class="rules">
+    <div class="card rule"><b class="fig1">40 / 60</b><div class="b46"><i style="width:40%"></i></div><p>De la ganancia de tu parte del lote: <b>40% para vos</b>, 60% para Deleite.</p></div>
+    <div class="card rule"><b class="fig1">hasta 5%</b><p>Tope por mes. <b>Sin mínimo:</b> si un mes no hay ganancia, no se paga.</p></div>
+    <div class="card rule"><b class="fig1 teal">100%</b><p><b>Capital garantizado.</b> Si un lote pierde, tu capital no se toca.</p></div>
+    <div class="card rule"><b class="fig1" id="minBig"></b><p>Inversión mínima: <b>un lote</b> (<span id="minTxt"></span>).</p></div>
+    <div class="card rule"><b class="fig1">30 días</b><p>Avisar antes del vencimiento: <b>retirar, renovar</b> o retirar ganancias y renovar.</p></div>
+  </div>
+  <h2>Los dos planes</h2>
+  <div class="scroll card" style="padding:0"><table class="cmp"><thead><tr><th></th><th>6 meses</th><th>12 meses</th></tr></thead><tbody>
+    <tr><td>La ganancia</td><td>Se cobra mes a mes o al final</td><td>Se reinvierte cada mes</td></tr>
+    <tr><td>Con un lote, como máximo</td><td><b id="max6"></b></td><td><b id="max12"></b></td></tr>
+  </tbody></table></div>
+  <details class="card"><summary>Cómo se calcula la ganancia de un lote</summary>
+    <p>Lo que paga ML − costo de la yerba − percepciones, IIBB e IVA − otros costos (Full, publicidad).</p>
+    <p class="mute">Ejemplo con los números de nov 2026: un lote de 455 u gana ~$348.000; el 40% son ~$139.000. Si en el mes se cobran dos lotes, la suma pasa el tope y se paga el 5%. La parte que pone Deleite con capital propio es 100% de Deleite. La yerba es de Deleite; el inversor participa de la ganancia.</p></details>
+</section>
+
+</div></main>
+
+<dialog id="sheet" aria-labelledby="shT"><div class="sh-h"><h3 id="shT"></h3><button class="x" data-act="cerrarSheet" aria-label="Cerrar">×</button></div><div class="sh-b" id="shB"></div><div class="sh-f" id="shF"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n||0)).toLocaleString('es-AR');
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hoy=()=>iso(new Date());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const dias=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const addM=(s,m)=>{const d=pd(s);d.setMonth(d.getMonth()+m);return iso(d)};
+const mf=(a,b)=>{let k=0;while(addM(a,k+1)<=b)k++;return k+dias(addM(a,k),b)/dias(addM(a,k),addM(a,k+1))};
+const fd=s=>s?(d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2))(pd(s)):'—';
+const fc=s=>s?(d=>d.getDate()+' '+MES[d.getMonth()])(pd(s)):'—';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const VEL=65,COBRO_U=9958,IMP_U=562; // u/día; lo que libera ML por unidad; percepciones+IIBB+IVA por unidad (nov 2026)
+const TXT={retira:'retirar todo',renueva:'renovar todo',renueva_cap:'retirar ganancias y renovar el capital'};
+
+const S={inversores:{},planes:{},pagos:{},lotes:{},config:{}};let db=null,selInv=null,filtro='curso',sheetCtx=null;
+const cfg=()=>({u:+(S.config.general?.u)||455,c:+(S.config.general?.c)||8631});
+const minimo=()=>cfg().u*cfg().c;
+
+/* ---------- cálculos ---------- */
+const PART=0.4; // parte del inversor en la ganancia de su porción del lote
+const mesesPlan=p=>{const v=addM(p.inicio,+p.tipo),o=[];let m=p.inicio.slice(0,7)+'-01';while(m.slice(0,7)<=v.slice(0,7)){o.push(m.slice(0,7));m=addM(m,1)}return o};
+const fracMes=(p,m)=>{const ini=m+'-01',fin=addM(ini,1),v=addM(p.inicio,+p.tipo),a=p.inicio>ini?p.inicio:ini,b=v<fin?v:fin;return Math.max(0,dias(a,b))/dias(ini,fin)};
+const nomMes=m=>MES[+m.slice(5)-1]+' '+m.slice(2,4);
+let REP=null;
+function reparto(){if(REP)return REP;const cands={},porPlan={},porLote={};
+  for(const l of Object.values(S.lotes)){const c=lc(l);if(c.estado!=='cobrado')continue;
+    for(const a of l.aportes||[]){const p=S.planes[a.plan];if(!p)continue;const v=addM(p.inicio,+p.tipo);let f=l.cobro>v?v:l.cobro;if(f<p.inicio)f=p.inicio;
+      (cands[p.id]=cands[p.id]||[]).push({lot:l.id,m:f.slice(0,7),v:PART*a.monto/c.costoT*Math.max(c.G,0)})}}
+  for(const p of Object.values(S.planes)){const cs=cands[p.id]||[],out={};let acum=0;
+    for(const m of mesesPlan(p)){const base=+p.capital+(p.tipo==='12'?acum:0),cap=p.tasa/100*base*fracMes(p,m),lst=cs.filter(x=>x.m===m),cand=lst.reduce((a,x)=>a+x.v,0),cred=Math.min(cand,cap),k=cand?cred/cand:0;
+      for(const x of lst){const pl=porLote[x.lot]=porLote[x.lot]||{};pl[p.id]=(pl[p.id]||0)+x.v*k}
+      out[m]={base,cap,cand,cred};acum+=cred}
+    porPlan[p.id]={meses:out,total:acum}}
+  return REP={porPlan,porLote}}
+function pc(p,d=hoy(),sinLote=null){
+  const T=+p.tipo,r=p.tasa/100,C=+p.capital,ven=addM(p.inicio,T),comp=p.tipo==='12',R=reparto().porPlan[p.id]||{meses:{},total:0};
+  const pg=Object.values(S.pagos).filter(x=>x.plan===p.id).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const pi=pg.filter(x=>x.concepto==='interes').reduce((a,x)=>a+x.monto,0),pk=pg.filter(x=>x.concepto==='capital').reduce((a,x)=>a+x.monto,0);
+  const activo=p.estado!=='cerrado',val=C+R.total,mAct=d.slice(0,7);
+  let acum=0;for(const m of mesesPlan(p)){const x=R.meses[m];acum+=m<mAct?x.cred:Math.max(x.cred,r*(C+(comp?acum:0))*fracMes(p,m))}
+  const enLotes=Object.values(S.lotes).filter(l=>l.id!==sinLote&&lc(l).estado!=='cobrado').reduce((a,l)=>a+(l.aportes||[]).filter(x=>x.plan===p.id).reduce((s,x)=>s+x.monto,0),0);
+  const dd=d<p.inicio?p.inicio:d>ven?ven:d;
+  return{T,r,C,ven,comp,val,int:R.total,fin:C+acum,pi,pk,saldo:activo?val-pi-pk:0,activo,aviso:addD(ven,-30),prog:Math.min(1,Math.max(0,dias(p.inicio,dd)/dias(p.inicio,ven))),enLotes,disp:(comp?val-pi:C)-pk-enLotes,pg,R,mes:R.meses[mAct]||{cap:0,cred:0,cand:0}};
+}
+function lc(l){
+  const u=+l.unidades,costoT=u*l.costo,h=hoy();
+  const full=l.full||addD(l.pago,5),agot=l.agotado||addD(full,Math.ceil(u/VEL)),cobro=l.cobro||addD(agot,9);
+  const cobrado=l.neto>0&&l.cobro&&l.cobro<=h;
+  const estado=cobrado?'cobrado':h<full?'pagado':h<agot?'vendiendo':'cobrando';
+  const fin=(l.aportes||[]).reduce((a,x)=>a+x.monto,0)+(+l.propio||0);
+  const dLote=Math.max(dias(l.pago,cobro),0);
+  const G=(l.neto||u*COBRO_U)-costoT-(l.vendidas||u)*IMP_U-(+l.otros||0);
+  const pl=cobrado?(REP?.porLote[l.id]||{}):null;
+  const invEst=(l.aportes||[]).reduce((a,x)=>a+PART*x.monto/costoT*Math.max(G,0),0);
+  const aInv=pl?Object.values(pl).reduce((a,x)=>a+x,0):invEst;
+  const tipo=!(l.aportes||[]).length?'Propio':+l.propio?'Mixto':'Inversores';
+  return{u,costoT,full,agot,cobro,estado,fin,G,aInv,aDel:G-aInv,real:cobrado,dLote,tipo,pl};
+}
+const EST={pagado:'Pagado al proveedor',vendiendo:'En Full, vendiendo',cobrando:'Esperando cobro de ML',cobrado:'Cobrado'};
+const mismaFac=l=>Object.values(S.lotes).filter(x=>x.factura&&x.factura===l.factura);
+const planesDe=id=>Object.values(S.planes).filter(p=>p.inv===id).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+const nomPlan=p=>`${S.inversores[p.inv]?.nombre||'?'} · ${p.tipo==='12'?'12 meses':'6 meses'}`;
+
+/* ---------- navegación ---------- */
+const VISTAS=['resumen','inversores','lotes','circuito'];
+function vista(){const h=(location.hash||'#resumen').slice(1),v=VISTAS.includes(h)?h:'resumen';
+  for(const id of VISTAS)$('#v-'+id).hidden=id!==v;
+  $$('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{vista();scrollTo(0,0)});
+
+function render(){REP=null;reparto();resumen();inversores();lotes();$('#minTxt').textContent=`${cfg().u} u × ${fmt(cfg().c)}`;$('#minBig').textContent=fmt(minimo());$('#max6').textContent=fmt(minimo()*1.3);$('#max12').textContent=fmt(minimo()*Math.pow(1.05,12));vista();if(sheetCtx?.refresh)sheetCtx.refresh()}
+
+/* ---------- resumen ---------- */
+let resInv='';
+function serie(p){const c=pc(p),mA=hoy().slice(0,7),o={};let acum=0,real=0;
+  for(const m of mesesPlan(p)){const x=c.R.meses[m];acum+=m<mA?x.cred:Math.max(x.cred,c.r*(c.C+(c.comp?acum:0))*fracMes(p,m));real+=x.cred;o[m]={max:c.C+acum,real:m<=mA?c.C+real:null}}
+  return o}
+function resumen(){
+  const invs=Object.values(S.inversores).sort((a,b)=>a.nombre.localeCompare(b.nombre));if(resInv&&!S.inversores[resInv])resInv='';
+  $('#fRes').innerHTML=invs.length?[['','Todos'],...invs.map(i=>[i.id,i.nombre])].map(([id,n])=>`<button data-res="${esc(id)}" class="${resInv===id?'on':''}">${esc(n)}</button>`).join(''):'';
+  const ps=Object.values(S.planes).filter(p=>p.estado!=='cerrado'&&(!resInv||p.inv===resInv)).map(p=>({p,c:pc(p)}));
+  const mis=new Set(ps.map(x=>x.p.id)),lotesV=Object.values(S.lotes).filter(l=>!resInv||(l.aportes||[]).some(a=>mis.has(a.plan)));
+  const ab=lotesV.map(lc).filter(c=>c.estado!=='cobrado'),sum=f=>ps.reduce((a,x)=>a+f(x.c),0);
+  $('#kres').innerHTML=(resInv?[[fmt(sum(c=>c.C)),'Capital aportado','cla'],[fmt(sum(c=>c.saldo)),'Valor hoy','cla'],[fmt(sum(c=>c.mes.cred)),`Ganado este mes, de un tope de ${fmt(sum(c=>c.mes.cap))}`,''],[fmt(sum(c=>c.fin)),'Máximo al vencimiento','teal']]
+    :[[fmt(sum(c=>c.C)),'Capital aportado vigente','cla'],[fmt(sum(c=>c.saldo)),'Valor hoy: lo que debe Deleite','cla'],[fmt(sum(c=>c.mes.cred)),`Acreditado este mes, de un tope de ${fmt(sum(c=>c.mes.cap))}`,''],[fmt(ab.reduce((a,c)=>a+c.costoT,0)),`En ${ab.length} lote${ab.length===1?'':'s'} en curso`,'teal']]).map(([b,t,c])=>`<div class="kpi"><b class="${c}">${b}</b><span>${t}</span></div>`).join('');
+  const al=[];
+  for(const{p,c}of ps){const nd=dias(hoy(),c.ven),n=esc(S.inversores[p.inv]?.nombre);
+    if(nd<=0)al.push(`<div class="alert">Venció el plan de <b>${n}</b> el ${fd(c.ven)}: ${fmt(c.saldo)} a devolver o renovar.</div>`);
+    else if(hoy()>=c.aviso&&!p.decision)al.push(`<div class="alert"><b>${n}</b>: vence el ${fd(c.ven)} (${nd} días) y no está registrado qué decidió.</div>`);
+    else if(nd<=45)al.push(`<div class="alert ok"><b>${n}</b>: vence el ${fd(c.ven)} (${nd} días)${p.decision?' · decidió '+esc(TXT[p.decision]):''}.</div>`)}
+  const sg=sugerido();if(sg&&!resInv)al.push(`<div class="alert ok">Próximo lote: pagarlo alrededor del <b>${fd(sg)}</b>. <a href="#lotes">Ver lotes</a></div>`);
+  $('#alertas').innerHTML=al.join('')||(ps.length?'':'<div class="card"><p style="margin:0">Todavía no hay planes. Empezá cargando un inversor en <a href="#inversores">Inversores</a>.</p></div>');
+  // evolución
+  const ser={};for(const{p}of ps){const o=serie(p);for(const m in o){const t=ser[m]=ser[m]||{max:0,real:0,hay:false};t.max+=o[m].max;if(o[m].real!==null){t.real+=o[m].real;t.hay=true}}}
+  EVO=Object.keys(ser).sort().map(m=>({m,max:ser[m].max,real:ser[m].hay?ser[m].real:null}));
+  $('#evoT').textContent=resInv?'Evolución de '+S.inversores[resInv].nombre:'Evolución de todas las inversiones';drawEvo();
+  // lo que se está vendiendo
+  const h=hoy(),filas=lotesV.map(l=>({l,c:lc(l)})).filter(x=>x.c.estado!=='cobrado'||x.l.cobro>=addD(h,-30)).sort((a,b)=>b.l.pago.localeCompare(a.l.pago)).slice(0,8);
+  $('#vendido').innerHTML=filas.length?`<h2>Lo que se está vendiendo</h2><div class="card">${filas.map(({l,c})=>{
+    const vend=c.estado==='pagado'?0:c.estado==='vendiendo'?Math.min(c.u,VEL*Math.max(0,dias(c.full,h))):c.u;
+    const mio=resInv?(l.aportes||[]).filter(a=>mis.has(a.plan)):null,le=mio?mio.reduce((s,a)=>s+(c.pl?(c.pl[a.plan]||0):PART*a.monto/c.costoT*Math.max(c.G,0)),0):c.G;
+    return`<div class="sold"><span><b>Lote del ${fc(l.pago)}</b> · ${EST[c.estado]}<br><small class="mute">${c.estado==='vendiendo'?'≈ ':''}${vend} de ${c.u} u vendidas${c.estado==='vendiendo'?' (estimado)':''}</small></span><span style="text-align:right">${c.real?'':'≈ '}<b>${fmt(le)}</b><br><small class="mute">${resInv?(c.real?'le tocó':'le toca, sin tope'):'ganancia del lote'}</small></span><div class="meter"><i style="width:${(vend/c.u*100).toFixed(0)}%"></i></div></div>`}).join('')}</div>`:'';
+  const meses=[...Array(13)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);return{k:iso(d).slice(0,7),l:MES[d.getMonth()]+' '+String(d.getFullYear()).slice(2),v:0}});
+  for(const{p,c}of ps){
+    if(p.tipo==='6'&&p.cobro==='mensual'){for(const k of mesesPlan(p)){const m=meses.find(x=>x.k===k);if(m)m.v+=Math.max(c.R.meses[k].cred,c.R.meses[k].cap)}const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.C-c.pk}
+    else{const m=meses.find(x=>x.k===c.ven.slice(0,7));if(m)m.v+=c.fin-c.pi-c.pk}}
+  const mx=Math.max(...meses.map(m=>m.v),1);
+  $('#venc').innerHTML=meses.map(m=>`<div class="b"><span>${m.l}</span><span><i style="width:${(m.v/mx*100).toFixed(1)}%"></i></span><span>${m.v?fmt(m.v):'—'}</span></div>`).join('');
+}
+let EVO=[];const svg=$('#evo');
+function drawEvo(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  if(!EVO.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="var(--mute)">Sin planes todavía</text>`;return}
+  const mn=Math.min(...EVO.map(e=>Math.min(e.max,e.real??e.max)))*0.97,mx=Math.max(...EVO.map(e=>e.max))*1.03,L=W<520?52:72,R=12,T=14,B=30,n=Math.max(EVO.length-1,1);
+  const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn||1)),cm=v=>(v/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})+'M';
+  let g='';for(let t=0;t<=3;t++){const v=mn+(mx-mn)*t/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${cm(v)}</text>`}
+  const paso=Math.ceil(EVO.length/(W<520?4:8));EVO.forEach((e,i)=>{if(i%paso===0||i===EVO.length-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${nomMes(e.m)}</text>`});
+  const pm=EVO.map((e,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(e.max).toFixed(1)).join(' ');
+  const rs=EVO.map((e,i)=>({e,i})).filter(o=>o.e.real!==null),pr=rs.map((o,k)=>(k?'L':'M')+x(o.i).toFixed(1)+' '+y(o.e.real).toFixed(1)).join(' ');
+  const last=rs[rs.length-1];
+  svg.innerHTML=g+`<path d="${pm}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="6 5"/><path d="${pr}" fill="none" stroke="var(--cla)" stroke-width="3"/>`+(last?`<circle cx="${x(last.i)}" cy="${y(last.e.real)}" r="5" fill="var(--cla)"/>`:'');}
+new ResizeObserver(drawEvo).observe(svg);
+
+/* ---------- inversores ---------- */
+function inversores(){
+  const L=Object.values(S.inversores).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  $('#lInv').innerHTML=L.map(i=>{const v=planesDe(i.id).filter(p=>p.estado!=='cerrado').reduce((a,p)=>a+pc(p).saldo,0);
+    return`<button data-inv="${esc(i.id)}" class="${selInv===i.id?'on':''}"><span><b>${esc(i.nombre)}</b><small>Valor hoy ${fmt(v)}</small></span><span aria-hidden="true">›</span></button>`}).join('')||'<div class="card"><p class="mute" style="margin:0">Sin inversores todavía. Tocá “+ Nuevo”.</p></div>';
+  const i=S.inversores[selInv];$('#splitInv').classList.toggle('open',!!i);
+  if(!i){$('#ficha').innerHTML='<div class="card"><p class="mute" style="margin:0">Elegí un inversor para ver su estado de cuenta.</p></div>';return}
+  const ps=planesDe(i.id);
+  $('#ficha').innerHTML=`<button class="lnk back" data-act="volver">‹ Inversores</button>
+  <div class="head"><h2>${esc(i.nombre)}</h2><div class="row"><button data-act="copiar">Copiar estado de cuenta</button><button class="pri" data-act="nuevoPlan">+ Plan</button></div></div>
+  ${i.contacto?`<p class="mute">${esc(i.contacto)}</p>`:''}<p class="mute" id="copyMsg" aria-live="polite"></p>
+  ${ps.map(fichaPlan).join('')||'<div class="card"><p class="mute" style="margin:0">Sin planes todavía. Tocá “+ Plan”.</p></div>'}
+  <div class="row" style="justify-content:flex-end"><button class="del" data-act="borrarInv">Borrar inversor</button></div>`;
+}
+function fichaPlan(p){
+  const c=pc(p),h=hoy(),mA=h.slice(0,7),lot=Object.values(S.lotes).filter(l=>(l.aportes||[]).some(x=>x.plan===p.id)).sort((a,b)=>b.pago.localeCompare(a.pago));
+  const rows=mesesPlan(p).filter(m=>c.R.meses[m].cap>0||c.R.meses[m].cand>0).map(m=>{const x=c.R.meses[m],fut=m>mA;return`<tr class="${m===mA&&c.activo?'hoy':''}"><td>${nomMes(m)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fut?'—':fmt(x.cand)}</td><td class="n">${fut?'—':fmt(x.cred)}</td></tr>`}).join('');
+  return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${c.comp?'12 meses · reinvierte':'6 meses · no reinvierte'+(p.cobro==='mensual'?' · cobra mes a mes':'')}</h3>
+  <span class="tag ${c.activo?'teal':''}">${c.activo?(h>=c.ven?'Vencido':'Vigente'):'Cerrado'}</span></div>
+  <p class="mute" style="margin:6px 0 0">Aporte ${fmt(c.C)} el ${fd(p.inicio)} · ${Math.round(PART*100)}% de la ganancia, tope ${esc(p.tasa)}% mensual · vence ${fd(c.ven)} · avisar antes del ${fd(c.aviso)}</p>
+  <div class="prog" aria-label="Avance del plan"><i style="width:${(c.prog*100).toFixed(1)}%"></i></div>
+  <div class="kpis" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))"><div class="kpi"><b class="cla">${fmt(c.activo?c.val:0)}</b><span>Valor hoy</span></div><div class="kpi"><b>${fmt(c.int)}</b><span>Ganancia acreditada</span></div><div class="kpi"><b>${fmt(c.mes.cred)}</b><span>Este mes, de un tope de ${fmt(c.mes.cap)}</span></div><div class="kpi"><b class="teal">${fmt(c.fin)}</b><span>Máximo al vencimiento</span></div></div>
+  ${c.activo&&h>=c.aviso?`<div class="alert" style="margin-top:12px"><b>¿Qué hace al vencer?</b><div class="row">${['retira','renueva','renueva_cap'].map(d=>`<button data-act="dec" data-dec="${d}" data-plan="${esc(p.id)}" class="${p.decision===d?'pri':''}">${TXT[d][0].toUpperCase()+TXT[d].slice(1)}</button>`).join('')}</div>${h>=c.ven&&p.decision?`<div class="row"><button class="pri" data-act="cerrar" data-plan="${esc(p.id)}">Cerrar plan y ejecutar</button></div>`:''}</div>`:''}
+  <details><summary>Mes a mes</summary><div class="scroll"><table class="stack"><thead><tr><th>Mes</th><th class="n">Tope 5%</th><th class="n">40% de sus lotes</th><th class="n">Acreditado</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mute">Se acredita el 40% de la ganancia de su parte en los lotes cobrados ese mes, hasta el tope. Si un mes no hay ganancia, no se acredita nada; el capital no se toca.</p></details>
+  <details><summary>Lotes que financió (${lot.length})</summary>${lot.map(l=>{const a=l.aportes.filter(x=>x.plan===p.id).reduce((s,x)=>s+x.monto,0),k=lc(l),le=k.pl?(k.pl[p.id]||0):PART*a/k.costoT*Math.max(k.G,0);return`<div class="prow"><span>${fc(l.pago)} · ${k.u} u${l.factura?' · fact. '+esc(l.factura):''}<br><small class="mute">${EST[k.estado]} · puso ${fmt(a)}</small></span><span style="text-align:right">${k.real?'':'≈ '}${fmt(le)}<br><small class="mute">${k.real?'acreditado':'estimado, sin tope'}</small></span></div>`}).join('')||'<p class="mute">Ninguno todavía.</p>'}</details>
+  <details><summary>Pagos al inversor (${c.pg.length})</summary>${c.pg.map(x=>`<div class="prow"><span>${fd(x.fecha)} · ${x.concepto==='interes'?'Ganancia':'Capital'}</span><span style="text-align:right">${fmt(x.monto)} <button class="lnk" data-act="borrarPago" data-id="${esc(x.id)}">Borrar</button></span></div>`).join('')}<div class="row" style="margin-top:10px"><button data-act="nuevoPago" data-plan="${esc(p.id)}">Registrar pago</button><button class="del" data-act="borrarPlan" data-plan="${esc(p.id)}">Borrar plan</button></div></details></div>`;
+}
+
+/* ---------- lotes ---------- */
+function sugerido(){const ab=Object.values(S.lotes).map(l=>lc(l)).filter(c=>c.estado!=='cobrado').sort((a,b)=>b.agot.localeCompare(a.agot))[0];return ab?addD(ab.agot,-6):null}
+function lotes(){
+  const ls=Object.values(S.lotes).sort((a,b)=>b.pago.localeCompare(a.pago)).map(l=>({l,c:lc(l)}));
+  const ab=ls.filter(x=>x.c.estado!=='cobrado'),co=ls.filter(x=>x.c.estado==='cobrado');
+  $('#klot').innerHTML=[[ab.length,'Lotes en curso'],[fmt(ab.reduce((a,x)=>a+x.c.costoT,0)),'Plata en lotes en curso'],[co.length?fmt(co.reduce((a,x)=>a+x.c.aDel,0)):'—','Ganancia para Deleite (cobrados)'],[co.length?Math.round(co.reduce((a,x)=>a+x.c.dLote,0)/co.length)+' días':'—','Vuelta real promedio']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+  const sg=sugerido();
+  $('#sugLote').innerHTML=sg?`<div class="alert ok">Próximo lote: pagarlo alrededor del <b>${fd(sg)}</b>, para que llegue antes de que se agote el último.</div>`:'';
+  $$('#filtro button').forEach(b=>b.classList.toggle('on',b.dataset.f===filtro));
+  const vis=filtro==='curso'?ab:filtro==='cobrados'?co:ls;
+  $('#gLot').innerHTML=vis.map(({l,c})=>{
+    const pasos=[['Pago',l.pago,true],['Full',c.full,!!l.full],['Agotado',c.agot,!!l.agotado],['Cobro',c.cobro,!!l.cobro&&c.real]];
+    const now=pasos.findIndex(x=>!x[2]);
+    return`<article class="lcard" tabindex="0" role="button" data-lot="${esc(l.id)}" aria-label="Lote del ${fd(l.pago)}, ${c.u} unidades">
+    <div class="t1"><span><b>${c.u} u · ${esc(l.producto||'')}</b><br><span class="mute">${l.factura?'Factura '+esc(l.factura):'Sin factura'}</span></span><span class="tag ${c.tipo==='Propio'?'':'teal'}">${c.tipo}</span></div>
+    <div class="big">${fmt(c.costoT)}</div><span class="mute">${EST[c.estado]}</span>
+    <ol class="tl">${pasos.map((x,i)=>`<li class="${x[2]?'ok':''} ${i===now?'now':''}"><i></i>${x[0]}<span>${x[2]?'':'≈'}${fc(x[1])}</span></li>`).join('')}</ol>
+    <div class="t3"><span>Ganancia ${c.real?'':'≈ '}${fmt(c.G)}</span><span>${(l.aportes||[]).length?`Inversores ${c.real?'':'≈ '}<b>${fmt(c.aInv)}</b>`:'100% Deleite'}</span></div></article>`}).join('')||`<div class="card"><p class="mute" style="margin:0">${ls.length?'No hay lotes en este filtro.':'Todavía no hay lotes. Tocá “+ Nuevo lote”.'}</p></div>`;
+  const fac={};for(const{l,c}of ls){const k=l.factura||'Sin factura';const f=fac[k]=fac[k]||{n:0,u:0,t:0,p:0,i:0};f.n++;f.u+=c.u;f.t+=c.costoT;f.p+=+l.propio||0;f.i+=(l.aportes||[]).reduce((s,x)=>s+x.monto,0)}
+  $('#dFac').hidden=!ls.length;
+  $('#tFac').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Factura</th><th class="n">Lotes</th><th class="n">Unidades</th><th class="n">Total</th><th class="n">De inversores</th><th class="n">De Deleite</th></tr></thead><tbody>${Object.entries(fac).map(([k,f])=>`<tr><td>${esc(k)}</td><td class="n">${f.n}</td><td class="n">${f.u}</td><td class="n">${fmt(f.t)}</td><td class="n">${fmt(f.i)}</td><td class="n">${fmt(f.p)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#cfgTxt').textContent=`${cfg().u} unidades × ${fmt(cfg().c)} = ${fmt(minimo())}. Es el aporte mínimo de cada plan y el tamaño sugerido para cada lote nuevo.`;
+}
+
+/* ---------- hojas ---------- */
+const dlg=$('#sheet');
+function abrir(titulo,body,foot,ctx={}){$('#shT').textContent=titulo;$('#shB').innerHTML=body;$('#shF').innerHTML=foot;sheetCtx=ctx;
+  try{if(!dlg.open)dlg.showModal()}catch{dlg.setAttribute('open','')}ctx.mount?.();$('#shB').scrollTop=0}
+function cerrar(){sheetCtx=null;try{dlg.close()}catch{dlg.removeAttribute('open')}}
+dlg.addEventListener('close',()=>{sheetCtx=null});
+dlg.addEventListener('click',e=>{if(e.target===dlg)cerrar()});
+const msg=t=>{const m=$('#shMsg');if(m)m.textContent=t};
+
+function hojaInv(){abrir('Nuevo inversor',`<div class="f"><label for="nNom">Nombre</label><input id="nNom" autocomplete="off"></div><div class="f"><label for="nCon">Contacto (opcional)</label><input id="nCon" autocomplete="off"></div><p class="msg" id="shMsg"></p>`,`<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarInv">Agregar</button>`,{mount:()=>$('#nNom').focus()})}
+function hojaPlan(){const mn=minimo();
+  abrir('Nuevo plan · '+(S.inversores[selInv]?.nombre||''),`
+  <div class="chips" role="radiogroup" aria-label="Tipo de plan"><button data-act="tipo" data-t="12" class="on">12 meses · reinvierte</button><button data-act="tipo" data-t="6">6 meses · no reinvierte</button></div>
+  <div class="f"><label for="pCap">Capital ($)</label><input id="pCap" type="number" inputmode="decimal" min="0" step="any" value="${mn}"><p class="mute" style="margin:4px 0 0">Mínimo: un lote estándar, ${fmt(mn)}</p></div>
+  <div class="f2"><div class="f"><label for="pIni">Fecha del aporte</label><input id="pIni" type="date" value="${hoy()}"></div><div class="f"><label for="pTasa">Tope mensual (%)</label><input id="pTasa" type="number" inputmode="decimal" step="any" value="5"></div></div>
+  <div class="f" id="pCobroW" hidden><label for="pCobro">Cobro del interés</label><select id="pCobro"><option value="final">Todo al final</option><option value="mensual">Mes a mes</option></select></div>
+  <div class="card" style="background:var(--bg);box-shadow:none" id="pPrev"></div><p class="msg" id="shMsg"></p>`,
+  `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarPlan">Agregar plan</button>`,{tipo:'12',mount:prevPlan})}
+function prevPlan(){const C=+$('#pCap')?.value||0,r=(+$('#pTasa').value||0)/100,t=sheetCtx.tipo,fin=t==='12'?C*Math.pow(1+r,12):C*(1+r*6);
+  $('#pCobroW').hidden=t!=='6';$('#pPrev').innerHTML=`<p style="margin:0">Como máximo al vencimiento (${fd(addM($('#pIni').value||hoy(),+t))}): <b>${fmt(fin)}</b> · ganancia ${fmt(fin-C)}</p><p class="mute" style="margin:4px 0 0">Si todos los meses el 40% de la ganancia llega al tope. Puede ser menos; el capital está garantizado.</p>`}
+function hojaPago(planId){abrir('Registrar pago al inversor',`<div class="chips" role="radiogroup"><button data-act="concepto" data-c="interes" class="on">Ganancia</button><button data-act="concepto" data-c="capital">Capital</button></div>
+  <div class="f2"><div class="f"><label for="gM">Monto ($)</label><input id="gM" type="number" inputmode="decimal" step="any"></div><div class="f"><label for="gF">Fecha</label><input id="gF" type="date" value="${hoy()}"></div></div><p class="msg" id="shMsg"></p>`,
+  `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarPago">Registrar</button>`,{plan:planId,concepto:'interes',mount:()=>$('#gM').focus()})}
+function hojaCfg(){abrir('Lote estándar',`<p class="mute">Define el aporte mínimo de cada plan y el tamaño que se propone al cargar un lote nuevo.</p><div class="f2"><div class="f"><label for="cU">Unidades por lote</label><input id="cU" type="number" inputmode="numeric" value="${cfg().u}"></div><div class="f"><label for="cC">Costo por unidad con IVA ($)</label><input id="cC" type="number" inputmode="decimal" step="any" value="${cfg().c}"></div></div><p>Inversión mínima: <b id="cMin">${fmt(minimo())}</b></p>`,
+  `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarCfg">Guardar</button>`,{mount:()=>{}})}
+
+function hojaLote(id){const l=id?S.lotes[id]:null,c0=cfg();
+  const planes=Object.values(S.planes).filter(p=>p.estado!=='cerrado'||(l?.aportes||[]).some(a=>a.plan===p.id));
+  const ap=pid=>(l?.aportes||[]).find(a=>a.plan===pid)?.monto||'';
+  abrir(l?'Editar lote':'Nuevo lote',`
+  <h3>1 · La compra</h3>
+  <div class="f"><label for="fProd">Producto</label><input id="fProd" value="${esc(l?.producto||'Yerba Canarias Tradicional 1 kg')}"></div>
+  <div class="f2"><div class="f"><label for="fFac">N° de factura</label><input id="fFac" value="${esc(l?.factura||'')}" placeholder="0002-00004776"></div><div class="f"><label for="fProv">Proveedor</label><input id="fProv" value="${esc(l?.proveedor||'')}"></div></div>
+  <div class="f2"><div class="f"><label for="fU">Unidades</label><input id="fU" type="number" inputmode="numeric" value="${esc(l?.unidades||c0.u)}"></div><div class="f"><label for="fC">Costo por unidad con IVA ($)</label><input id="fC" type="number" inputmode="decimal" step="any" value="${esc(l?.costo||c0.c)}"></div></div>
+  <div class="f"><label for="fPago">Fecha de pago al proveedor</label><input id="fPago" type="date" value="${esc(l?.pago||hoy())}"></div>
+  <p class="mute">Si la factura cubre varios lotes, cargá cada uno con el mismo número y su parte de las unidades.</p>
+  <h3 style="margin-top:18px">2 · Quién lo financia</h3>
+  <div id="fMeter"></div>
+  ${planes.map(p=>{const c=pc(p,hoy(),id);return`<div class="prow"><label for="a-${esc(p.id)}" style="margin:0;color:var(--ink)"><b>${esc(nomPlan(p))}</b><br><small class="mute">Disponible ${fmt(c.disp)}</small></label><input id="a-${esc(p.id)}" class="fa" data-plan="${esc(p.id)}" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="${esc(ap(p.id))}"></div>`}).join('')||'<p class="mute">No hay planes vigentes: el lote queda como propio de Deleite.</p>'}
+  <div class="prow"><label for="fProp" style="margin:0;color:var(--ink)"><b>Deleite · capital propio</b><br><button type="button" class="lnk" data-act="completar">Completar lo que falta</button></label><input id="fProp" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="${esc(l?.propio||'')}"></div>
+  <p class="msg" id="shMsg"></p>`,
+  `${l?'<button class="del" data-act="borrarLote">Borrar</button>':''}<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarLote">${l?'Guardar cambios':'Guardar lote'}</button>`,{lote:id,mount:meterLote})}
+function meterLote(){const cost=(+$('#fU').value||0)*(+$('#fC').value||0),tot=$$('.fa').reduce((a,i)=>a+(+i.value||0),0)+(+$('#fProp').value||0),d=cost-tot;
+  $('#fMeter').innerHTML=`<div class="row" style="justify-content:space-between"><span>Costo del lote <b>${fmt(cost)}</b></span><span class="${Math.abs(d)<1?'teal':'cla'}">${Math.abs(d)<1?'Cubierto':d>0?'Faltan '+fmt(d):'Sobran '+fmt(-d)}</span></div><div class="meter"><i class="${d<-1?'over':''}" style="width:${cost?Math.min(100,tot/cost*100).toFixed(1):0}%"></i></div>`}
+
+function hojaDetalle(id){const l=S.lotes[id];if(!l)return;const c=lc(l),h=hoy();
+  const otros=l.factura?mismaFac(l).filter(x=>x.id!==l.id):[];
+  const paso=(k,t,real,fecha,extra='')=>`<li class="${real?'ok':''}"><i></i><div><b>${t}</b> <span class="mute">${real?fd(fecha):'≈ '+fd(fecha)+' (estimado)'}</span>${real?'':`<div class="row" style="margin-top:6px"><input type="date" id="d-${k}" value="${h}" style="width:auto;flex:1" aria-label="Fecha: ${t}">${extra}<button data-act="paso" data-k="${k}">Registrar</button></div>`}</div></li>`;
+  abrir(`Lote del ${fd(l.pago)} · ${c.u} u`,`
+  <div class="row" style="justify-content:space-between"><span class="tag ${c.tipo==='Propio'?'':'teal'}">${c.tipo}</span><span class="mute">${l.factura?'Factura '+esc(l.factura):'Sin factura'}${l.proveedor?' · '+esc(l.proveedor):''}</span></div>
+  <div class="kpis" style="margin:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><b>${fmt(c.costoT)}</b><span>Costo</span></div><div class="kpi"><b class="${c.G>=0?'teal':'cla'}">${fmt(c.G)}</b><span>Ganancia ${c.real?'del lote':'estimada'}</span></div><div class="kpi"><b>${c.dLote} d</b><span>Vuelta${l.cobro?'':' est.'}</span></div></div>
+  <h3>Recorrido</h3><ol class="vt">
+   <li class="ok"><i></i><div><b>Pago al proveedor</b> <span class="mute">${fd(l.pago)}</span></div></li>
+   ${paso('full','Entró a Full',!!l.full,c.full)}${paso('agotado','Se agotó',!!l.agotado,c.agot)}
+   ${c.real?`<li class="ok"><i></i><div><b>Cobrado de ML</b> <span class="mute">${fd(l.cobro)} · ${fmt(l.neto)} por ${l.vendidas||c.u} u</span></div></li>`:`<li><i></i><div><b>Cobro de ML</b> <span class="mute">≈ ${fd(c.cobro)} (estimado)</span><div class="f2" style="margin-top:6px"><div><label for="d-cob">Fecha de la última liberación</label><input type="date" id="d-cob" value="${h}"></div><div><label for="d-neto">Total cobrado de ML ($)</label><input type="number" inputmode="decimal" step="any" id="d-neto" placeholder="${Math.round(c.u*COBRO_U)}"></div><div><label for="d-ven">Unidades vendidas</label><input type="number" inputmode="numeric" id="d-ven" value="${c.u}"></div><div><label for="d-otros">Otros costos del lote ($)</label><input type="number" inputmode="decimal" step="any" id="d-otros" placeholder="Full, publicidad"></div><div style="align-self:end;grid-column:1/-1"><button data-act="cobro" style="width:100%">Registrar cobro</button></div></div></div></li>`}
+  </ol>
+  <h3>Quién lo financió y cuánto le toca</h3>
+  ${(l.aportes||[]).map(a=>{const p=S.planes[a.plan],le=c.pl?(c.pl[a.plan]||0):PART*a.monto/c.costoT*Math.max(c.G,0);return`<div class="prow"><span>${p?esc(nomPlan(p)):'Plan borrado'} · puso ${fmt(a.monto)}<br><small class="mute">${(a.monto/c.costoT*100).toFixed(0)}% del lote · ${c.real?'acreditado':'40% de su parte, estimado sin tope'}</small></span><span style="text-align:right"><b>${c.real?'':'≈ '}${fmt(le)}</b></span></div>`}).join('')}
+  <div class="prow"><span>Deleite${+l.propio?' · puso '+fmt(l.propio):''}<br><small class="mute">60% de la parte de inversores${+l.propio?' + 100% de su parte':''}${c.real?' + lo que supera el tope':''}</small></span><span style="text-align:right"><b>${c.real?'':'≈ '}${fmt(c.aDel)}</b></span></div>
+  ${Math.abs(c.fin-c.costoT)>1?`<div class="alert" style="margin-top:10px">Financiado ${fmt(c.fin)} de ${fmt(c.costoT)}: ${c.fin<c.costoT?'faltan':'sobran'} ${fmt(Math.abs(c.costoT-c.fin))}.</div>`:''}
+  ${otros.length?`<p class="mute" style="margin-top:12px">La factura ${esc(l.factura)} también cubre: ${otros.map(x=>`lote del ${fd(x.pago)} (${x.unidades} u)`).join(', ')}.</p>`:''}
+  <details><summary>Cómo se calcula la ganancia</summary><p class="mute">Cobrado de ML ${fmt(l.neto||c.u*COBRO_U)} − costo ${fmt(c.costoT)} − percepciones, IIBB e IVA ${fmt((l.vendidas||c.u)*IMP_U)} − otros costos ${fmt(+l.otros||0)} = ${fmt(c.G)}. Cada inversor recibe el 40% de la parte que financió, sumado con sus otros lotes del mes y con tope del 5% mensual de su capital; el resto es de Deleite. Si el lote pierde, el inversor no recibe nada y su capital no se toca. Hasta cargar el cobro real se usan los valores de noviembre 2026.</p></details>
+  <p class="msg" id="shMsg"></p>`,`<button data-act="editarLote">Editar compra y financiamiento</button>`,{detalle:id,refresh:()=>{if(S.lotes[id])hojaDetalle(id);else cerrar()}})}
+
+/* ---------- acciones ---------- */
+let conf=null;const dos=(t,k,txt)=>{if(conf!==k){conf=k;t.textContent=txt;return false}conf=null;return true};
+document.addEventListener('input',e=>{if(!sheetCtx)return;
+  if(e.target.closest('#shB')&&$('#fMeter'))meterLote();
+  if($('#pPrev'))prevPlan();
+  if(e.target.id==='cU'||e.target.id==='cC')$('#cMin').textContent=fmt((+$('#cU').value||0)*(+$('#cC').value||0))});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lcard')){e.preventDefault();hojaDetalle(e.target.dataset.lot)}});
+document.addEventListener('click',async e=>{
+  const lot=e.target.closest('.lcard');if(lot){hojaDetalle(lot.dataset.lot);return}
+  const inv=e.target.closest('[data-inv]');if(inv){selInv=inv.dataset.inv;render();scrollTo(0,0);return}
+  const rf=e.target.closest('[data-res]');if(rf){resInv=rf.dataset.res;resumen();return}
+  const f=e.target.closest('#filtro [data-f]');if(f){filtro=f.dataset.f;lotes();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,ctx=sheetCtx;
+  switch(a){
+  case'cerrarSheet':cerrar();break;
+  case'nuevoInv':hojaInv();break;case'nuevoPlan':hojaPlan();break;case'nuevoLote':hojaLote(null);break;case'cfg':hojaCfg();break;
+  case'nuevoPago':hojaPago(b.dataset.plan);break;
+  case'volver':selInv=null;render();break;
+  case'tipo':ctx.tipo=b.dataset.t;$$('[data-act=tipo]').forEach(x=>x.classList.toggle('on',x===b));prevPlan();break;
+  case'concepto':ctx.concepto=b.dataset.c;$$('[data-act=concepto]').forEach(x=>x.classList.toggle('on',x===b));break;
+  case'guardarInv':{const n=$('#nNom').value.trim();if(!n)return msg('Poné un nombre.');const id=uid();guardar('inversores',{id,nombre:n,contacto:$('#nCon').value.trim(),creado:Date.now()});selInv=id;cerrar();location.hash='#inversores';render();break}
+  case'guardarPlan':{const C=+$('#pCap').value,ini=$('#pIni').value;if(!(C>0)||!ini)return msg('Completá capital y fecha.');
+    if(C<minimo()&&!dos(b,'min','Está debajo del mínimo: tocá de nuevo para confirmar'))return msg(`El mínimo es un lote estándar: ${fmt(minimo())}.`);
+    guardar('planes',{id:uid(),inv:selInv,tipo:ctx.tipo,capital:C,inicio:ini,tasa:+$('#pTasa').value,cobro:ctx.tipo==='6'?$('#pCobro').value:'final',estado:'activo',decision:'',creado:Date.now()});cerrar();break}
+  case'guardarPago':{const m=+$('#gM').value;if(!(m>0))return msg('Poné un monto.');guardar('pagos',{id:uid(),plan:ctx.plan,concepto:ctx.concepto,monto:m,fecha:$('#gF').value,creado:Date.now()});cerrar();break}
+  case'guardarCfg':{const u=+$('#cU').value,c=+$('#cC').value;if(!(u>0&&c>0))return;guardar('config',{id:'general',u,c});cerrar();break}
+  case'completar':{const cost=(+$('#fU').value||0)*(+$('#fC').value||0),inv=$$('.fa').reduce((s,i)=>s+(+i.value||0),0);$('#fProp').value=Math.max(0,Math.round((cost-inv)*100)/100);meterLote();break}
+  case'guardarLote':{const u=+$('#fU').value,c=+$('#fC').value,pago=$('#fPago').value;if(!(u>0&&c>0&&pago))return msg('Completá unidades, costo y fecha de pago.');
+    const aportes=$$('.fa').map(i=>({plan:i.dataset.plan,monto:+i.value||0})).filter(x=>x.monto>0);
+    for(const x of aportes){const d=pc(S.planes[x.plan],hoy(),ctx.lote).disp;if(x.monto>d+1&&!dos(b,'disp'+x.plan,'Supera lo disponible: tocá de nuevo'))return msg(`${nomPlan(S.planes[x.plan])} tiene disponible ${fmt(d)}.`)}
+    const base=ctx.lote?S.lotes[ctx.lote]:{id:uid(),creado:Date.now()};
+    guardar('lotes',{...base,producto:$('#fProd').value.trim(),factura:$('#fFac').value.trim(),proveedor:$('#fProv').value.trim(),unidades:u,costo:c,pago,aportes,propio:+$('#fProp').value||0});
+    filtro='curso';hojaDetalle(base.id);break}
+  case'editarLote':hojaLote(ctx.detalle);break;
+  case'borrarLote':if(dos(b,'bl','Tocá de nuevo para borrar')){borrar('lotes',ctx.lote);cerrar()}break;
+  case'paso':{const l=S.lotes[ctx.detalle],v=$('#d-'+b.dataset.k).value;if(v)guardar('lotes',{...l,[b.dataset.k]:v});break}
+  case'cobro':{const l=S.lotes[ctx.detalle],n=+$('#d-neto').value;if(!(n>0))return msg('Cargá el total cobrado de ML.');guardar('lotes',{...l,cobro:$('#d-cob').value,neto:n,otros:+$('#d-otros').value||0,vendidas:+$('#d-ven').value||+l.unidades,full:l.full||lc(l).full,agotado:l.agotado||lc(l).agot});break}
+  case'copiar':try{await navigator.clipboard.writeText(texto(selInv));$('#copyMsg').textContent='Copiado. Pegalo en WhatsApp o en un mail.'}catch{$('#copyMsg').textContent='No se pudo copiar desde este navegador.'}break;
+  case'borrarInv':if(dos(b,'inv','Tocá de nuevo: borra sus planes y pagos')){planesDe(selInv).forEach(p=>borrarPlan(p.id));borrar('inversores',selInv);selInv=null}break;
+  case'borrarPlan':if(dos(b,'p'+b.dataset.plan,'Tocá de nuevo para borrar'))borrarPlan(b.dataset.plan);break;
+  case'borrarPago':if(dos(b,'g'+b.dataset.id,'¿Seguro?'))borrar('pagos',b.dataset.id);break;
+  case'dec':guardar('planes',{...S.planes[b.dataset.plan],decision:b.dataset.dec});break;
+  case'cerrar':{const p=S.planes[b.dataset.plan],c=pc(p),f=c.ven,ganP=c.val-c.C-c.pi;
+    if(p.decision!=='renueva'&&ganP>0.5)guardar('pagos',{id:uid(),plan:p.id,concepto:'interes',monto:Math.round(ganP),fecha:f,creado:Date.now()});
+    if(p.decision==='retira'&&c.C-c.pk>0.5)guardar('pagos',{id:uid(),plan:p.id,concepto:'capital',monto:c.C-c.pk,fecha:f,creado:Date.now()});
+    if(p.decision!=='retira')guardar('planes',{id:uid(),inv:p.inv,tipo:p.tipo,capital:Math.round(p.decision==='renueva'?c.val-c.pi:c.C),inicio:f,tasa:p.tasa,cobro:p.cobro,estado:'activo',decision:'',creado:Date.now()});
+    guardar('planes',{...p,estado:'cerrado',cierre:f});break}
+  }});
+function borrarPlan(id){Object.values(S.pagos).filter(x=>x.plan===id).forEach(x=>borrar('pagos',x.id));borrar('planes',id)}
+
+function texto(id){const i=S.inversores[id];let t=`Deleite · Estado de cuenta de ${i.nombre} al ${fd(hoy())}\n`;
+  for(const p of planesDe(id)){const c=pc(p);t+=`\n${c.comp?'Plan 12 meses, reinvierte la ganancia':'Plan 6 meses, no reinvierte'}: 40% de la ganancia, tope ${p.tasa}% mensual${c.activo?'':' (cerrado)'}\nAporte: ${fmt(c.C)} el ${fd(p.inicio)} (capital garantizado)\nVence: ${fd(c.ven)} (avisar qué hacés antes del ${fd(c.aviso)})\nValor hoy: ${fmt(c.activo?c.val:0)} · ganancia acreditada ${fmt(c.int)}\nEste mes: ${fmt(c.mes.cred)} de un tope de ${fmt(c.mes.cap)}\nMáximo al vencimiento: ${fmt(c.fin)}\n`;
+    if(c.pi||c.pk)t+=`Ya cobrado: ganancias ${fmt(c.pi)}, capital ${fmt(c.pk)}\n`;
+    const lot=Object.values(S.lotes).filter(l=>(l.aportes||[]).some(x=>x.plan===p.id));if(lot.length)t+=`Tu plata financió ${lot.length} lote${lot.length>1?'s':''} de yerba: `+lot.map(l=>`${fd(l.pago)} (${EST[lc(l).estado].toLowerCase()})`).join(', ')+'\n'}
+  return t}
+
+/* ---------- datos ---------- */
+async function guardar(col,o){S[col][o.id]=o;render();if(db)try{await db.collection(col).doc(o.id).set(o)}catch(err){$('#estado').textContent='No se pudo guardar: '+err.message}}
+async function borrar(col,id){delete S[col][id];render();if(db)try{await db.collection(col).doc(id).delete()}catch(err){$('#estado').textContent='No se pudo borrar: '+err.message}}
+
+render();
+(async()=>{
+  const t=setTimeout(()=>{$('#estado').textContent='El registro tarda en responder; lo que cargues puede no guardarse.'},10000);
+  try{db=await claude.use('db')}catch{db=null}
+  if(!db){clearTimeout(t);$('#estado').textContent='Sin conexión al registro: podés probar, pero nada se guarda.';return}
+  const cols=Object.keys(S),ok=new Set();
+  for(const col of cols)db.collection(col).onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;const m={};sn.docs.forEach(d=>{const v=d.data();m[v.id]=JSON.parse(JSON.stringify(v))});S[col]=m;ok.add(col);
+    if(ok.size===cols.length){clearTimeout(t);$('#estado').textContent='Registro privado: solo vos lo ves. Para compartir, copiá el estado de cuenta de cada inversor.'}
+    if(!(sheetCtx&&document.activeElement&&document.activeElement.closest('#shB')))render();else{REP=null;reparto();resumen();inversores();lotes()}},err=>{clearTimeout(t);$('#estado').textContent='Error leyendo el registro: '+err.message});
+})();
+}
+</script>
+</body>
+</html>
