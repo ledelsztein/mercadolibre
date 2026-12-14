@@ -12514,26 +12514,26 @@
     "item_id": "MLA3283469316",
     "sku": "50006",
     "producto": "Yerba Mate Canarias Tradicional 1 Kg",
-    "stock": 404,
+    "stock": 359,
     "precio": 12350,
-    "importe": 4989400
+    "importe": 4433650
   },
   {
     "fecha": "2026-12-14",
     "item_id": "MLA1977669679",
     "sku": "50030",
     "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
-    "stock": 46,
-    "precio": 28500.0,
-    "importe": 1311000.0
+    "stock": 41,
+    "precio": 32750,
+    "importe": 1342750
   },
   {
     "fecha": "2026-12-14",
     "item_id": "MLA2090592695",
     "sku": "50038",
     "producto": "Whey Protein Iso Gold Premium Isolate 2lb Chocolate Gourmet Milk Chocolate",
-    "stock": 8,
+    "stock": 7,
     "precio": 107011.0,
-    "importe": 856088.0
+    "importe": 749077.0
   }
 ]
