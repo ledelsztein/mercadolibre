@@ -10424,8 +10424,8 @@
     "comision": 6808.08,
     "envio_absorbido": 0.0,
     "recibis": 8667.12,
-    "stock": 335,
-    "recibis_total": 2903485.2
+    "stock": 258,
+    "recibis_total": 2236116.96
   },
   {
     "fecha": "2026-12-15",
@@ -10448,7 +10448,7 @@
     "comision": 16586.7,
     "envio_absorbido": 8790,
     "recibis": 81634.3,
-    "stock": 7,
-    "recibis_total": 571440.1
+    "stock": 6,
+    "recibis_total": 489805.8
   }
 ]
