@@ -12541,9 +12541,9 @@
     "item_id": "MLA3283469316",
     "sku": "50006",
     "producto": "Yerba Mate Canarias Tradicional 1 Kg",
-    "stock": 335,
+    "stock": 258,
     "precio": 12350,
-    "importe": 4137250
+    "importe": 3186300
   },
   {
     "fecha": "2026-12-15",
@@ -12559,8 +12559,8 @@
     "item_id": "MLA2090592695",
     "sku": "50038",
     "producto": "Whey Protein Iso Gold Premium Isolate 2lb Chocolate Gourmet Milk Chocolate",
-    "stock": 7,
+    "stock": 6,
     "precio": 107011.0,
-    "importe": 749077.0
+    "importe": 642066.0
   }
 ]
