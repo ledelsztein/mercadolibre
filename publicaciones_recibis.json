@@ -10460,8 +10460,8 @@
     "comision": 6808.08,
     "envio_absorbido": 0.0,
     "recibis": 8667.12,
-    "stock": 242,
-    "recibis_total": 2097443.04
+    "stock": 172,
+    "recibis_total": 1490744.64
   },
   {
     "fecha": "2026-12-16",
@@ -10480,11 +10480,11 @@
     "item_id": "MLA2090592695",
     "sku": "50038",
     "producto": "Whey Protein Iso Gold Premium Isolate 2lb Chocolate Gourmet Milk Chocolate",
-    "precio": 107011.0,
-    "comision": 16586.7,
+    "precio": 109264.68,
+    "comision": 16936.03,
     "envio_absorbido": 8790,
-    "recibis": 81634.3,
-    "stock": 6,
-    "recibis_total": 489805.8
+    "recibis": 83538.65,
+    "stock": 5,
+    "recibis_total": 417693.25
   }
 ]

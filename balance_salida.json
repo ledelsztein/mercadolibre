@@ -1132,8 +1132,8 @@
   },
   {
     "fecha": "2026-12-16",
-    "total_stock_valorizado": 4940766.0,
-    "total_stock_recibido": 3560598.84,
+    "total_stock_valorizado": 3980523.4,
+    "total_stock_recibido": 2881787.89,
     "autonomos": 109578.51,
     "autonomos_fecha_pago": "2026-12-03",
     "iibb": 166472.15,
@@ -1141,6 +1141,6 @@
     "percepciones_retenciones": 382843.45,
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
-    "balance_salida": -8098295.27
+    "balance_salida": -8777106.22
   }
 ]
