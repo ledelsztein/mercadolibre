@@ -10522,5 +10522,41 @@
     "recibis": 83538.65,
     "stock": 3,
     "recibis_total": 250615.95
+  },
+  {
+    "fecha": "2026-12-18",
+    "item_id": "MLA3372513504",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "precio": 15475.2,
+    "comision": 6808.08,
+    "envio_absorbido": 0.0,
+    "recibis": 8667.12,
+    "stock": 58,
+    "recibis_total": 502692.96
+  },
+  {
+    "fecha": "2026-12-18",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "precio": 32750,
+    "comision": 8416.25,
+    "envio_absorbido": 0.0,
+    "recibis": 24333.75,
+    "stock": 39,
+    "recibis_total": 949016.25
+  },
+  {
+    "fecha": "2026-12-18",
+    "item_id": "MLA2090592695",
+    "sku": "50038",
+    "producto": "Whey Protein Iso Gold Premium Isolate 2lb Chocolate Gourmet Milk Chocolate",
+    "precio": 107011.0,
+    "comision": 16586.7,
+    "envio_absorbido": 8790,
+    "recibis": 81634.3,
+    "stock": 2,
+    "recibis_total": 163268.6
   }
 ]

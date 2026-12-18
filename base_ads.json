@@ -3217,20 +3217,34 @@
     "ventas_s": 224545.45,
     "ventas_c": 271700.0,
     "impresiones": 36559,
-    "clicks": 75
+    "clicks": 77
   },
   {
     "fecha": "2026-12-17",
     "factura": "pendiente fc",
-    "costo_s": 268.46,
-    "costo_c": 324.84,
-    "costo_ventas_s": 268.46,
-    "costo_ventas_c": 324.84,
+    "costo_s": 30525.19,
+    "costo_c": 36935.48,
+    "costo_ventas_s": 30525.19,
+    "costo_ventas_c": 36935.48,
     "costo_pagina_s": 0.0,
     "costo_pagina_c": 0.0,
-    "ventas_s": 91859.5,
-    "ventas_c": 111150.0,
-    "impresiones": 9119,
-    "clicks": 18
+    "ventas_s": 265371.9,
+    "ventas_c": 321100.0,
+    "impresiones": 43008,
+    "clicks": 86
+  },
+  {
+    "fecha": "2026-12-18",
+    "factura": "pendiente fc",
+    "costo_s": 35479.88,
+    "costo_c": 42930.66,
+    "costo_ventas_s": 35479.88,
+    "costo_ventas_c": 42930.66,
+    "costo_pagina_s": 0.0,
+    "costo_pagina_c": 0.0,
+    "ventas_s": 20413.22,
+    "ventas_c": 24700.0,
+    "impresiones": 4052,
+    "clicks": 6
   }
 ]
