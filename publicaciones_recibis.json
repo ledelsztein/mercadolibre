@@ -10568,8 +10568,8 @@
     "comision": 6808.08,
     "envio_absorbido": 0.0,
     "recibis": 8667.12,
-    "stock": 340,
-    "recibis_total": 2946820.8
+    "stock": 276,
+    "recibis_total": 2392125.12
   },
   {
     "fecha": "2026-12-19",
@@ -10577,22 +10577,10 @@
     "sku": "50030",
     "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
     "precio": 32750,
-    "comision": 8416.25,
+    "comision": 11200,
     "envio_absorbido": 0.0,
-    "recibis": 24333.75,
+    "recibis": 21550.0,
     "stock": 39,
-    "recibis_total": 949016.25
-  },
-  {
-    "fecha": "2026-12-19",
-    "item_id": "MLA2090592695",
-    "sku": "50038",
-    "producto": "Whey Protein Iso Gold Premium Isolate 2lb Chocolate Gourmet Milk Chocolate",
-    "precio": 109264.68,
-    "comision": 16936.03,
-    "envio_absorbido": 8790,
-    "recibis": 83538.65,
-    "stock": 1,
-    "recibis_total": 83538.65
+    "recibis_total": 840450.0
   }
 ]
