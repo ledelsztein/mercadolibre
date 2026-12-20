@@ -10594,5 +10594,29 @@
     "recibis": 83538.65,
     "stock": 1,
     "recibis_total": 83538.65
+  },
+  {
+    "fecha": "2026-12-20",
+    "item_id": "MLA3372513504",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "precio": 15475.2,
+    "comision": 6808.08,
+    "envio_absorbido": 0.0,
+    "recibis": 8667.12,
+    "stock": 271,
+    "recibis_total": 2348789.52
+  },
+  {
+    "fecha": "2026-12-20",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "precio": 32750,
+    "comision": 11200,
+    "envio_absorbido": 0.0,
+    "recibis": 21550.0,
+    "stock": 39,
+    "recibis_total": 840450.0
   }
 ]
