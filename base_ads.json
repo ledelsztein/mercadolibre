@@ -3245,7 +3245,7 @@
     "ventas_s": 163305.79,
     "ventas_c": 197600.0,
     "impresiones": 32327,
-    "clicks": 55
+    "clicks": 58
   },
   {
     "fecha": "2026-12-19",
@@ -3256,9 +3256,23 @@
     "costo_ventas_c": 22526.71,
     "costo_pagina_s": 0.0,
     "costo_pagina_c": 0.0,
-    "ventas_s": 0.0,
-    "ventas_c": 0.0,
-    "impresiones": 4839,
-    "clicks": 12
+    "ventas_s": 173512.4,
+    "ventas_c": 209950.0,
+    "impresiones": 24370,
+    "clicks": 49
+  },
+  {
+    "fecha": "2026-12-20",
+    "factura": "pendiente fc",
+    "costo_s": 11224.16,
+    "costo_c": 13581.23,
+    "costo_ventas_s": 11224.16,
+    "costo_ventas_c": 13581.23,
+    "costo_pagina_s": 0.0,
+    "costo_pagina_c": 0.0,
+    "ventas_s": 10206.61,
+    "ventas_c": 12350.0,
+    "impresiones": 4405,
+    "clicks": 6
   }
 ]
