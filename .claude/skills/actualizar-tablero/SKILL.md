@@ -33,7 +33,7 @@ Ninguna otra parte del pipeline vuelve a chequear si una orden ya guardada (de h
 1. **Invocar la skill `actualizar-base-ventas`** con el rango completo calculado en el Paso 0 más 1 día de margen hacia atrás (no hace falta todo el mes -- confirmado que ningún shipment compartido cruza fechas distintas, ver esa skill para el detalle). Si el rango cruza de un mes a otro, correr por separado cada mes que toque.
 2. **Invocar la skill `actualizar-base-envios`** con el mismo rango.
 3. **Invocar la skill `actualizar-base-ads`** (siempre el rango completo mayo–hoy, es barata).
-4. **Invocar la skill `actualizar-base-impositiva`** — SOLO si cerró un período de Facturación nuevo desde la última corrida (corren 7-a-6, cierran el 7 del mes siguiente). Si no cerró ninguno, saltear este paso entero.
+4. **Invocar la skill `actualizar-base-impositiva`** — si el último período de Facturación CERRADO (corren 7-a-6, cierran el 7 del mes siguiente; el `period_key` es `YYYY-MM-01` del mes en que cierra) **no tiene filas en `base_impositiva.json`**. No usar "cerró desde la última corrida": así se salteó el período `2026-12-01` todas las corridas de diciembre (detectado 2026-12-20). Si ya está cargado, saltear este paso.
 5. **Invocar la skill `actualizar-base-full`** (siempre el rango completo mayo–hoy, es barata, cachea agresivo igual que `base_ads`).
 6. **Invocar la skill `actualizar-base-adelantos`** (mismo criterio que `base_full`).
 6.5. **Invocar la skill `actualizar-base-cargos-ml`** (Mi página + devoluciones, 2026-09-25; mismo criterio que `base_full`).

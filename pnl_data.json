@@ -190,11 +190,10 @@
     "otros_cargos": 0,
     "gastos_agencia": 0,
     "autonomos": 107789.2,
-    "percepciones": null,
+    "percepciones": 1761813.42,
     "iibb": 166472.15,
     "cargo_neto": true,
-    "n_ordenes": 572,
-    "percepciones_estimado": 382843.45
+    "n_ordenes": 572
   },
   "Diciembre (parcial al 19)": {
     "ventas": 17547414.08,
@@ -223,7 +222,7 @@
     "iibb": 0,
     "cargo_neto": true,
     "n_ordenes": 490,
-    "percepciones_estimado": 382843.45,
+    "percepciones_estimado": 1761813.42,
     "iibb_estimado": 166472.15
   }
 }
