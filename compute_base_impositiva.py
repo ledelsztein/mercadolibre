@@ -56,58 +56,85 @@ TOKEN = get_token()
 HEADERS = {'Authorization': f'Bearer {TOKEN}'}
 
 
-def fetch_billing_once(period_key, group):
-    """Un intento de traer TODO el periodo, dedupeado por detail_id. Si no
-    coincide contra el 'total' reportado, devuelve None para reintentar
-    (paginas parciales intermitentes -- ver mercadolibre-pnl-pipeline)."""
+def get(url, params=None):
     global TOKEN, HEADERS
+    for _ in range(10):
+        r = requests.get(url, headers=HEADERS, params=params)
+        if r.status_code == 401:
+            TOKEN = refresh_token()
+            HEADERS = {'Authorization': f'Bearer {TOKEN}'}
+            continue
+        if r.status_code == 200:
+            return r.json()
+        time.sleep(15)  # 429 (5 req/min) u otro error transitorio
+    raise RuntimeError(f'GET {url} {params} fallo: {r.status_code} {r.text[:200]}')
+
+
+DETAILS = 'https://api.mercadolibre.com/billing/integration/periods/key/{pk}/group/{g}/details'
+
+
+def fetch_billing_once(period_key, group):
+    """Mismo esquema que compute_base_ads.py (2026-11-26): paginacion por offset
+    y reintento de paginas cortas. Con from_id/last_id y sin offset la API
+    devolvia paginas cortas, y desde dic-2026 directamente total=0 para los
+    periodos cerrados (por eso base_impositiva se quedo en el periodo 2026-11-01).
+    Rate limit: 5 req/min."""
     by_id = {}
-    last_id = 0
+    offset = 0
     reported_total = None
+    url = DETAILS.format(pk=period_key, g=group)
     while True:
-        params = {'document_type': 'BILL', 'limit': 150}
-        if last_id:
-            params['from_id'] = last_id
-        r = None
-        for _ in range(6):
-            r = requests.get(f'https://api.mercadolibre.com/billing/integration/periods/key/{period_key}/group/{group}/details',
-                headers=HEADERS, params=params)
-            if r.status_code == 401:
-                TOKEN = refresh_token()
-                HEADERS = {'Authorization': f'Bearer {TOKEN}'}
-                continue
-            if r.status_code == 200:
-                break
-            time.sleep(5)
-        else:
-            return None, None
-        d = r.json()
+        params = {'document_type': 'BILL', 'limit': 150, 'offset': offset}
+        d = get(url, params)
         if reported_total is None:
             reported_total = d.get('total', 0)
         page = d.get('results', [])
+        for _retry in range(4):
+            if len(page) >= 150 or offset + len(page) >= (reported_total or 0):
+                break
+            time.sleep(13)
+            p2 = get(url, params).get('results', [])
+            seen = {e.get('charge_info', {}).get('detail_id') for e in page}
+            page = page + [e for e in p2 if e.get('charge_info', {}).get('detail_id') not in seen]
         for e in page:
             did = e.get('charge_info', {}).get('detail_id')
             if did is not None:
                 by_id[did] = e
-        nl = d.get('last_id', 0)
-        if not nl or nl == last_id or len(page) < 150:
+        if not page:
             break
-        last_id = nl
-        time.sleep(0.3)
+        offset += 150 if len(page) >= 150 else len(page)
+        if offset >= (reported_total or 0):
+            break
+        time.sleep(13)
     if reported_total and len(by_id) < reported_total:
-        return None, None
+        return None, reported_total
     return by_id, reported_total
 
 
+def expected_count(period_key, group):
+    """Suma de count_details de las facturas (BILL) del periodo. Desde nov-2026
+    la cuenta factura a dos personerias juridicas -> mas de una factura por
+    periodo. Sirve de control: si el detalle trae menos lineas, algo fallo."""
+    d = get(f'https://api.mercadolibre.com/billing/integration/periods/key/{period_key}/documents',
+            {'group': group, 'document_type': 'BILL', 'limit': 50})
+    docs = d.get('results', [])
+    for doc in docs:
+        print(f"  factura {(doc.get('files') or [{}])[0].get('reference_number')}: "
+              f"{doc.get('count_details')} lineas, ${doc.get('amount'):,.2f}")
+    return sum(doc.get('count_details') or 0 for doc in docs)
+
+
 def fetch_billing(period_key, group):
+    esperado = expected_count(period_key, group)
     for attempt in range(4):
         by_id, total = fetch_billing_once(period_key, group)
-        if by_id is not None:
+        if by_id is not None and len(by_id) >= esperado:
             return by_id
-        print(f'  (billing {period_key}/{group}: conteo inconsistente, reintentando -- '
-              f'normal si el periodo sigue abierto)')
+        print(f'  (billing {period_key}/{group}: {0 if by_id is None else len(by_id)} lineas, '
+              f'esperadas {esperado} segun facturas -- reintentando)')
+        time.sleep(15)
     raise RuntimeError(f'No se pudo traer un conteo consistente de billing para {period_key}/{group} '
-                        f'-- probablemente el periodo todavia esta abierto, no se puede usar para base_impositiva')
+                        f'-- si el periodo sigue abierto es normal, no se puede usar para base_impositiva')
 
 
 if __name__ == '__main__':
