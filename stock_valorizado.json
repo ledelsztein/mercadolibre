@@ -12661,5 +12661,23 @@
     "stock": 39,
     "precio": 32750,
     "importe": 1277250
+  },
+  {
+    "fecha": "2026-12-20",
+    "item_id": "MLA3283469316",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "stock": 240,
+    "precio": 12350,
+    "importe": 2964000
+  },
+  {
+    "fecha": "2026-12-20",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "stock": 39,
+    "precio": 32750,
+    "importe": 1277250
   }
 ]

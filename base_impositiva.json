@@ -662,5 +662,165 @@
     "detalle": "doc 5329594574",
     "importe": 26923.36,
     "period_key": "2026-11-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción impuesto IIBB CABA",
+    "detalle": "doc 5450341471",
+    "importe": 283378.04,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción impuesto IIBB Com. Electrónico CABA",
+    "detalle": "doc 5450341471",
+    "importe": 140893.11,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Tucumán",
+    "detalle": "doc 5450341471",
+    "importe": 400035.38,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Tucumán",
+    "detalle": "doc 5450341471",
+    "importe": 12518.46,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción especial de IVA RG5319/2023",
+    "detalle": "doc 5450341471",
+    "importe": 290594.51,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Neuquén",
+    "detalle": "doc 5450341471",
+    "importe": 47229.67,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Corrientes",
+    "detalle": "doc 5450341471",
+    "importe": 35422.25,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de Impuesto al Valor Agregado Régimen General",
+    "detalle": "doc 5450341471",
+    "importe": 141689.02,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Catamarca",
+    "detalle": "doc 5450341471",
+    "importe": 118074.18,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Cargo por percepción de IIBB del régimen general para Tucumán",
+    "detalle": "doc 5451279393",
+    "importe": 111656.59,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Salta",
+    "detalle": "doc 5451279393",
+    "importe": 47457.33,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Corrientes",
+    "detalle": "doc 5451279393",
+    "importe": 9886.94,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percepción de impuesto IIBB régimen general de Neuquén",
+    "detalle": "doc 5451279393",
+    "importe": 13182.59,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "ML",
+    "categoria": "Percep. gral. impuesto IIBB CABA Mercado Envíos",
+    "detalle": "doc 5451279393",
+    "importe": 79095.55,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IIBB del régimen general para Corrientes",
+    "detalle": "doc 5477892549",
+    "importe": 1060.08,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IIBB del régimen general para Tucumán",
+    "detalle": "doc 5477892549",
+    "importe": 11971.79,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IVA del régimen general",
+    "detalle": "doc 5477892549",
+    "importe": 4240.3,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IIBB del régimen general para Neuquén",
+    "detalle": "doc 5477892549",
+    "importe": 1413.43,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IIBB del régimen general para CABA",
+    "detalle": "doc 5477892549",
+    "importe": 8480.61,
+    "period_key": "2026-12-01"
+  },
+  {
+    "fecha": "2026-12-07",
+    "grupo": "MP",
+    "categoria": "Cargo por percepción de IIBB del régimen general para Catamarca",
+    "detalle": "doc 5477892549",
+    "importe": 3533.59,
+    "period_key": "2026-12-01"
   }
 ]

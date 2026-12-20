@@ -1181,5 +1181,18 @@
     "percepciones_retenciones_periodo": "2026-11-01",
     "deudas_pendientes": 11000000.0,
     "balance_salida": -8426318.99
+  },
+  {
+    "fecha": "2026-12-20",
+    "total_stock_valorizado": 4241250,
+    "total_stock_recibido": 2920558.8,
+    "autonomos": 109578.51,
+    "autonomos_fecha_pago": "2026-12-03",
+    "iibb": 166472.15,
+    "iibb_fecha_pago": "2026-11-18",
+    "percepciones_retenciones": 1761813.42,
+    "percepciones_retenciones_periodo": "2026-12-01",
+    "deudas_pendientes": 11000000.0,
+    "balance_salida": -10117305.28
   }
 ]

@@ -64,12 +64,13 @@ def fetch_billing_once(period_key, group):
     by_id = {}
     last_id = 0
     reported_total = None
+    partial_retries = 0
     while True:
         params = {'document_type': 'BILL', 'limit': 150}
         if last_id:
             params['from_id'] = last_id
         r = None
-        for _ in range(6):
+        for _ in range(10):
             r = requests.get(f'https://api.mercadolibre.com/billing/integration/periods/key/{period_key}/group/{group}/details',
                 headers=HEADERS, params=params)
             if r.status_code == 401:
@@ -78,13 +79,35 @@ def fetch_billing_once(period_key, group):
                 continue
             if r.status_code == 200:
                 break
+            if r.status_code == 429:
+                # Billing limita a 5 requests/minuto (desde ~dic 2026). Un 429
+                # NO significa periodo abierto: hay que esperar a que se
+                # recargue la ventana del rate limit y reintentar.
+                wait = int(r.headers.get('Retry-After') or 65)
+                print(f'  (billing {period_key}/{group}: rate limit 429, esperando {wait}s)')
+                time.sleep(wait)
+                continue
             time.sleep(5)
         else:
-            return None, None
+            raise RuntimeError(f'Billing {period_key}/{group} devolvio {r.status_code} '
+                               f'tras varios reintentos: {r.text[:300]}')
         d = r.json()
+        page = d.get('results', [])
+        # Billing devuelve paginas PARCIALES de forma intermitente (el mismo
+        # from_id puede traer 75 y despues 150), y el cursor avanza igual,
+        # salteando registros. 'total' = registros restantes desde from_id,
+        # asi que si la pagina trae menos de min(limit, total) se reintenta
+        # el mismo from_id hasta que venga completa.
+        esperado = min(150, d.get('total', 0) or 0)
+        if len(page) < esperado:
+            partial_retries += 1
+            if partial_retries <= 15:
+                time.sleep(13)
+                continue
+            return None, None
+        partial_retries = 0
         if reported_total is None:
             reported_total = d.get('total', 0)
-        page = d.get('results', [])
         for e in page:
             did = e.get('charge_info', {}).get('detail_id')
             if did is not None:
@@ -93,7 +116,7 @@ def fetch_billing_once(period_key, group):
         if not nl or nl == last_id or len(page) < 150:
             break
         last_id = nl
-        time.sleep(0.3)
+        time.sleep(13)  # 5 req/min de rate limit en Billing
     if reported_total and len(by_id) < reported_total:
         return None, None
     return by_id, reported_total
