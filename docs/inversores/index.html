@@ -209,11 +209,13 @@ const fd=s=>s?(d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullY
 const fc=s=>s?(d=>d.getDate()+' '+MES[d.getMonth()])(pd(s)):'—';
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VEL=65,COBRO_U=9958,IMP_U=562; // u/día; lo que libera ML por unidad; percepciones+IIBB+IVA por unidad (nov 2026)
+const VEL=65,COBRO_U=9958; // u/día; lo que liberaba ML por unidad en nov 2026 (lotes cargados sin ese dato)
+// Impuestos de un lote: IVA a pagar (21/121 de lo que libera ML menos el costo) + percepciones e IIBB (~3,33% de lo que libera ML). Con 9.958 y 8.631 da 562 por unidad.
+const impuestos=(neto,costoVend)=>21/121*(neto-costoVend)+0.0333*neto;
 const TXT={retira:'retirar todo',renueva:'renovar todo',renueva_cap:'retirar ganancias y renovar el capital'};
 
 const S={inversores:{},planes:{},pagos:{},lotes:{},config:{}};let db=null,selInv=null,filtro='curso',sheetCtx=null;
-const cfg=()=>({u:+(S.config.general?.u)||455,c:+(S.config.general?.c)||8631});
+const cfg=()=>({u:+(S.config.general?.u)||455,c:+(S.config.general?.c)||8631,r:+(S.config.general?.r)||COBRO_U});
 const minimo=()=>cfg().u*cfg().c;
 
 /* ---------- cálculos ---------- */
@@ -249,12 +251,13 @@ function lc(l){
   const estado=cobrado?'cobrado':h<full?'pagado':h<agot?'vendiendo':'cobrando';
   const fin=(l.aportes||[]).reduce((a,x)=>a+x.monto,0)+(+l.propio||0);
   const dLote=Math.max(dias(l.pago,cobro),0);
-  const G=(l.neto||u*COBRO_U)-costoT-(l.vendidas||u)*IMP_U-(+l.otros||0);
+  const libU=+l.libera||COBRO_U,neto=+l.neto||u*libU,vend=+l.vendidas||u;
+  const G=neto-costoT-impuestos(neto,vend*l.costo)-(+l.otros||0);
   const pl=cobrado?(REP?.porLote[l.id]||{}):null;
   const invEst=(l.aportes||[]).reduce((a,x)=>a+PART*x.monto/costoT*Math.max(G,0),0);
   const aInv=pl?Object.values(pl).reduce((a,x)=>a+x,0):invEst;
   const tipo=!(l.aportes||[]).length?'Propio':+l.propio?'Mixto':'Inversores';
-  return{u,costoT,full,agot,cobro,estado,fin,G,aInv,aDel:G-aInv,real:cobrado,dLote,tipo,pl};
+  return{u,costoT,full,agot,cobro,estado,fin,G,neto,imp:impuestos(neto,vend*l.costo),aInv,aDel:G-aInv,real:cobrado,dLote,tipo,pl};
 }
 const EST={pagado:'Pagado al proveedor',vendiendo:'En Full, vendiendo',cobrando:'Esperando cobro de ML',cobrado:'Cobrado'};
 const mismaFac=l=>Object.values(S.lotes).filter(x=>x.factura&&x.factura===l.factura);
@@ -395,7 +398,7 @@ function prevPlan(){const C=+$('#pCap')?.value||0,r=(+$('#pTasa').value||0)/100,
 function hojaPago(planId){abrir('Registrar pago al inversor',`<div class="chips" role="radiogroup"><button data-act="concepto" data-c="interes" class="on">Ganancia</button><button data-act="concepto" data-c="capital">Capital</button></div>
   <div class="f2"><div class="f"><label for="gM">Monto ($)</label><input id="gM" type="number" inputmode="decimal" step="any"></div><div class="f"><label for="gF">Fecha</label><input id="gF" type="date" value="${hoy()}"></div></div><p class="msg" id="shMsg"></p>`,
   `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarPago">Registrar</button>`,{plan:planId,concepto:'interes',mount:()=>$('#gM').focus()})}
-function hojaCfg(){abrir('Lote estándar',`<p class="mute">Define el aporte mínimo de cada plan y el tamaño que se propone al cargar un lote nuevo.</p><div class="f2"><div class="f"><label for="cU">Unidades por lote</label><input id="cU" type="number" inputmode="numeric" value="${cfg().u}"></div><div class="f"><label for="cC">Costo por unidad con IVA ($)</label><input id="cC" type="number" inputmode="decimal" step="any" value="${cfg().c}"></div></div><p>Inversión mínima: <b id="cMin">${fmt(minimo())}</b></p>`,
+function hojaCfg(){abrir('Lote estándar',`<p class="mute">Define el aporte mínimo de cada plan y el tamaño que se propone al cargar un lote nuevo.</p><div class="f2"><div class="f"><label for="cU">Unidades por lote</label><input id="cU" type="number" inputmode="numeric" value="${cfg().u}"></div><div class="f"><label for="cC">Costo por unidad con IVA ($)</label><input id="cC" type="number" inputmode="decimal" step="any" value="${cfg().c}"></div></div><div class="f"><label for="cR">ML te libera por unidad ($)</label><input id="cR" type="number" inputmode="decimal" step="any" value="${cfg().r}"><small class="mute">El “Recibís” de la publicación: precio menos comisión y envío. Se propone al cargar cada lote nuevo.</small></div><p>Inversión mínima: <b id="cMin">${fmt(minimo())}</b></p>`,
   `<button data-act="cerrarSheet">Cancelar</button><button class="pri" data-act="guardarCfg">Guardar</button>`,{mount:()=>{}})}
 
 function hojaLote(id){const l=id?S.lotes[id]:null,c0=cfg();
@@ -406,6 +409,7 @@ function hojaLote(id){const l=id?S.lotes[id]:null,c0=cfg();
   <div class="f"><label for="fProd">Producto</label><input id="fProd" value="${esc(l?.producto||'Yerba Canarias Tradicional 1 kg')}"></div>
   <div class="f2"><div class="f"><label for="fFac">N° de factura</label><input id="fFac" value="${esc(l?.factura||'')}" placeholder="0002-00004776"></div><div class="f"><label for="fProv">Proveedor</label><input id="fProv" value="${esc(l?.proveedor||'')}"></div></div>
   <div class="f2"><div class="f"><label for="fU">Unidades</label><input id="fU" type="number" inputmode="numeric" value="${esc(l?.unidades||c0.u)}"></div><div class="f"><label for="fC">Costo por unidad con IVA ($)</label><input id="fC" type="number" inputmode="decimal" step="any" value="${esc(l?.costo||c0.c)}"></div></div>
+  <div class="f"><label for="fR">ML te libera por unidad ($)</label><input id="fR" type="number" inputmode="decimal" step="any" value="${esc(l?.libera||(l?COBRO_U:c0.r))}"><small class="mute">Con el precio al que pensás vender este lote. Sirve para estimar la ganancia hasta que cargues el cobro real.</small></div>
   <div class="f"><label for="fPago">Fecha de pago al proveedor</label><input id="fPago" type="date" value="${esc(l?.pago||hoy())}"></div>
   <p class="mute">Si la factura cubre varios lotes, cargá cada uno con el mismo número y su parte de las unidades.</p>
   <h3 style="margin-top:18px">2 · Quién lo financia</h3>
@@ -433,7 +437,7 @@ function hojaDetalle(id){const l=S.lotes[id];if(!l)return;const c=lc(l),h=hoy();
   <div class="prow"><span>Deleite${+l.propio?' · puso '+fmt(l.propio):''}<br><small class="mute">60% de la parte de inversores${+l.propio?' + 100% de su parte':''}${c.real?' + lo que supera el tope':''}</small></span><span style="text-align:right"><b>${c.real?'':'≈ '}${fmt(c.aDel)}</b></span></div>
   ${Math.abs(c.fin-c.costoT)>1?`<div class="alert" style="margin-top:10px">Financiado ${fmt(c.fin)} de ${fmt(c.costoT)}: ${c.fin<c.costoT?'faltan':'sobran'} ${fmt(Math.abs(c.costoT-c.fin))}.</div>`:''}
   ${otros.length?`<p class="mute" style="margin-top:12px">La factura ${esc(l.factura)} también cubre: ${otros.map(x=>`lote del ${fd(x.pago)} (${x.unidades} u)`).join(', ')}.</p>`:''}
-  <details><summary>Cómo se calcula la ganancia</summary><p class="mute">Cobrado de ML ${fmt(l.neto||c.u*COBRO_U)} − costo ${fmt(c.costoT)} − percepciones, IIBB e IVA ${fmt((l.vendidas||c.u)*IMP_U)} − otros costos ${fmt(+l.otros||0)} = ${fmt(c.G)}. Cada inversor recibe el 40% de la parte que financió, sumado con sus otros lotes del mes y con tope del 5% mensual de su capital; el resto es de Deleite. Si el lote pierde, el inversor no recibe nada y su capital no se toca. Hasta cargar el cobro real se usan los valores de noviembre 2026.</p></details>
+  <details><summary>Cómo se calcula la ganancia</summary><p class="mute">${c.real?'Cobrado de ML':'ML libera (estimado)'} ${fmt(c.neto)} − costo ${fmt(c.costoT)} − percepciones, IIBB e IVA ${fmt(c.imp)} − otros costos ${fmt(+l.otros||0)} = ${fmt(c.G)}. Cada inversor recibe el 40% de la parte que financió, sumado con sus otros lotes del mes y con tope del 5% mensual de su capital; el resto es de Deleite. Si el lote pierde, el inversor no recibe nada y su capital no se toca. Hasta cargar el cobro real se usa lo que ML libera por unidad cargado en el lote.</p></details>
   <p class="msg" id="shMsg"></p>`,`<button data-act="editarLote">Editar compra y financiamiento</button>`,{detalle:id,refresh:()=>{if(S.lotes[id])hojaDetalle(id);else cerrar()}})}
 
 /* ---------- acciones ---------- */
@@ -461,13 +465,13 @@ document.addEventListener('click',async e=>{
     if(C<minimo()&&!dos(b,'min','Está debajo del mínimo: tocá de nuevo para confirmar'))return msg(`El mínimo es un lote estándar: ${fmt(minimo())}.`);
     guardar('planes',{id:uid(),inv:selInv,tipo:ctx.tipo,capital:C,inicio:ini,tasa:+$('#pTasa').value,cobro:ctx.tipo==='6'?$('#pCobro').value:'final',estado:'activo',decision:'',creado:Date.now()});cerrar();break}
   case'guardarPago':{const m=+$('#gM').value;if(!(m>0))return msg('Poné un monto.');guardar('pagos',{id:uid(),plan:ctx.plan,concepto:ctx.concepto,monto:m,fecha:$('#gF').value,creado:Date.now()});cerrar();break}
-  case'guardarCfg':{const u=+$('#cU').value,c=+$('#cC').value;if(!(u>0&&c>0))return;guardar('config',{id:'general',u,c});cerrar();break}
+  case'guardarCfg':{const u=+$('#cU').value,c=+$('#cC').value,r=+$('#cR').value;if(!(u>0&&c>0&&r>0))return;guardar('config',{id:'general',u,c,r});cerrar();break}
   case'completar':{const cost=(+$('#fU').value||0)*(+$('#fC').value||0),inv=$$('.fa').reduce((s,i)=>s+(+i.value||0),0);$('#fProp').value=Math.max(0,Math.round((cost-inv)*100)/100);meterLote();break}
   case'guardarLote':{const u=+$('#fU').value,c=+$('#fC').value,pago=$('#fPago').value;if(!(u>0&&c>0&&pago))return msg('Completá unidades, costo y fecha de pago.');
     const aportes=$$('.fa').map(i=>({plan:i.dataset.plan,monto:+i.value||0})).filter(x=>x.monto>0);
     for(const x of aportes){const d=pc(S.planes[x.plan],hoy(),ctx.lote).disp;if(x.monto>d+1&&!dos(b,'disp'+x.plan,'Supera lo disponible: tocá de nuevo'))return msg(`${nomPlan(S.planes[x.plan])} tiene disponible ${fmt(d)}.`)}
     const base=ctx.lote?S.lotes[ctx.lote]:{id:uid(),creado:Date.now()};
-    guardar('lotes',{...base,producto:$('#fProd').value.trim(),factura:$('#fFac').value.trim(),proveedor:$('#fProv').value.trim(),unidades:u,costo:c,pago,aportes,propio:+$('#fProp').value||0});
+    guardar('lotes',{...base,producto:$('#fProd').value.trim(),factura:$('#fFac').value.trim(),proveedor:$('#fProv').value.trim(),unidades:u,costo:c,libera:+$('#fR').value||cfg().r,pago,aportes,propio:+$('#fProp').value||0});
     filtro='curso';hojaDetalle(base.id);break}
   case'editarLote':hojaLote(ctx.detalle);break;
   case'borrarLote':if(dos(b,'bl','Tocá de nuevo para borrar')){borrar('lotes',ctx.lote);cerrar()}break;
