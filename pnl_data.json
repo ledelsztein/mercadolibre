@@ -195,18 +195,18 @@
     "cargo_neto": true,
     "n_ordenes": 572
   },
-  "Diciembre (parcial al 20)": {
-    "ventas": 18060014.48,
+  "Diciembre (parcial al 21)": {
+    "ventas": 19219814.48,
     "envios_ingreso": 5518.5,
     "envios_ingreso_flex": 0.0,
-    "cogs": 12354314.99,
-    "cargo_venta": 2799230.09,
-    "cargo_cupon": 206889.92,
+    "cogs": 13140923.17,
+    "cargo_venta": 3037741.97,
+    "cargo_cupon": 212634.92,
     "egreso_envio": 286808.5,
     "egreso_envio_real": 281290.0,
     "envio_pasante": 5518.5,
-    "publicidad": 515293.53,
-    "publicidad_ventas": 515293.53,
+    "publicidad": 537353.19,
+    "publicidad_ventas": 537353.19,
     "publicidad_pagina": 0.0,
     "mi_pagina": 15999.0,
     "devoluciones": 0.0,
@@ -221,7 +221,7 @@
     "percepciones": null,
     "iibb": 0,
     "cargo_neto": true,
-    "n_ordenes": 508,
+    "n_ordenes": 546,
     "percepciones_estimado": 1761813.42,
     "iibb_estimado": 166472.15
   }
