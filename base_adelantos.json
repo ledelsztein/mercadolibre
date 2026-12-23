@@ -100,5 +100,11 @@
     "factura": "pendiente fc",
     "costo_s": 25690.72,
     "costo_c": 31085.77
+  },
+  {
+    "fecha": "2026-12-22",
+    "factura": "pendiente fc",
+    "costo_s": 52457.97,
+    "costo_c": 63474.14
   }
 ]
