@@ -3301,6 +3301,20 @@
     "ventas_s": 109545.45,
     "ventas_c": 132550.0,
     "impresiones": 8987,
-    "clicks": 43
+    "clicks": 63
+  },
+  {
+    "fecha": "2026-12-23",
+    "factura": "pendiente fc",
+    "costo_s": 10830.45,
+    "costo_c": 13104.84,
+    "costo_ventas_s": 10830.45,
+    "costo_ventas_c": 13104.84,
+    "costo_pagina_s": 0.0,
+    "costo_pagina_c": 0.0,
+    "ventas_s": 85371.9,
+    "ventas_c": 103300.0,
+    "impresiones": 2814,
+    "clicks": 6
   }
 ]
