@@ -10786,5 +10786,17 @@
     "recibis": 21550.0,
     "stock": 13,
     "recibis_total": 280150.0
+  },
+  {
+    "fecha": "2026-12-28",
+    "item_id": "MLA1977669679",
+    "sku": "50030",
+    "producto": "Star Nutrition Creatina Monohidrato Ultramicronizada En Polvo 300g En Pote Sin Sabor",
+    "precio": 32750,
+    "comision": 11200,
+    "envio_absorbido": 0.0,
+    "recibis": 21550.0,
+    "stock": 10,
+    "recibis_total": 215500.0
   }
 ]
