@@ -12859,5 +12859,14 @@
     "stock": 1160,
     "precio": 12800,
     "importe": 14848000
+  },
+  {
+    "fecha": "2027-01-01",
+    "item_id": "MLA3283469316",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "stock": 1150,
+    "precio": 13000,
+    "importe": 14950000
   }
 ]
