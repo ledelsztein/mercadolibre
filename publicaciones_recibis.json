@@ -10858,5 +10858,17 @@
     "recibis": 11073.01,
     "stock": 1150,
     "recibis_total": 12733961.5
+  },
+  {
+    "fecha": "2027-01-02",
+    "item_id": "MLA3372513504",
+    "sku": "50006",
+    "producto": "Yerba Mate Canarias Tradicional 1 Kg",
+    "precio": 15475.2,
+    "comision": 4402.19,
+    "envio_absorbido": 0.0,
+    "recibis": 11073.01,
+    "stock": 1150,
+    "recibis_total": 12733961.5
   }
 ]

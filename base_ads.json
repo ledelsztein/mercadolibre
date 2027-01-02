@@ -3428,5 +3428,19 @@
     "ventas_c": 38400.0,
     "impresiones": 882,
     "clicks": 22
+  },
+  {
+    "fecha": "2027-01-01",
+    "factura": "pendiente fc",
+    "costo_s": 2070.95,
+    "costo_c": 2505.85,
+    "costo_ventas_s": 2070.95,
+    "costo_ventas_c": 2505.85,
+    "costo_pagina_s": 0.0,
+    "costo_pagina_c": 0.0,
+    "ventas_s": 0.0,
+    "ventas_c": 0.0,
+    "impresiones": 5,
+    "clicks": 1
   }
 ]
